@@ -1,0 +1,35 @@
+{
+  "name": "aiskill-school",
+  "version": "0.9.0",
+  "description": "공문 처리 하네스(할 일·교직원 안내·초안·검토), 가정통신문, 물품 품의 산출내역, 학부모 설문 분석, 한글(HWPX) 문서 안내.",
+  "author": {
+    "name": "AI 스킬팩",
+    "url": "https://ai-skillpack.vercel.app"
+  },
+  "homepage": "https://ai-skillpack.vercel.app",
+  "repository": "https://github.com/jnsssoll/ai-skillpack",
+  "license": "MIT",
+  "keywords": [
+    "teacher",
+    "school-admin",
+    "gongmun",
+    "hwpx"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AI 스킬팩 학교업무편",
+    "shortDescription": "공문·가정통신문·품의·설문",
+    "longDescription": "공문 처리 하네스(할 일·교직원 안내·초안·검토), 가정통신문, 물품 품의 산출내역, 학부모 설문 분석, 한글(HWPX) 문서 안내.",
+    "developerName": "AI 스킬팩",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "input_docs 폴더 공문 처리해줘",
+      "현장체험학습 가정통신문"
+    ],
+    "brandColor": "#0B2BB8"
+  }
+}

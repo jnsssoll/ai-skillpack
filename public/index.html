@@ -1,0 +1,1426 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="교사용 AI 하네스 팩. Claude 앱(Code 탭)과 ChatGPT 앱(Codex)의 채팅창에 붙여넣기만 하면 학습지·지도안·공문·가정통신문 스킬과 한글(HWPX)·문서 변환·브라우저 자동화 도구가 설치됩니다.">
+<meta name="theme-color" content="#0b2bb8">
+<link rel="canonical" href="https://ai-skillpack.vercel.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI 스킬팩">
+<meta property="og:title" content="AI 스킬팩 v0.9.0">
+<meta property="og:description" content="교사용 AI 하네스 팩. Claude 앱(Code 탭)과 ChatGPT 앱(Codex)의 채팅창에 붙여넣기만 하면 학습지·지도안·공문·가정통신문 스킬과 한글(HWPX)·문서 변환·브라우저 자동화 도구가 설치됩니다.">
+<meta property="og:url" content="https://ai-skillpack.vercel.app/">
+<meta name="twitter:card" content="summary">
+<title>AI 스킬팩</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+/* Layout: 밝은 하늘빛 모눈 바탕 위에 흰 카드를 쌓는다. 위쪽 '동기화 콘솔'에서 쓰는 AI와 컴퓨터를 고르면 아래 모든 안내가 그 조합으로 맞춰진다.
+   색은 코발트(행동)·라임(강조·완료)·노랑(알림 띠) 세 가지만 쓰고, 명령 상자만 짙은 남색으로 가라앉힌다. */
+:root {
+  --bg: #eef3fd;
+  --bg-2: #e0e9fb;
+  --card: #ffffff;
+  --ink: #050b2e;
+  --ink-2: #4a5578;
+  --line: #c9d8f5;
+  --grid: rgba(11, 43, 184, .045);
+  --cobalt: #0b2bb8;
+  --cobalt-2: #1740d9;
+  --sky: #3d7bfa;
+  --mist: #dbe6fc;
+  --lime: #c6f654;
+  --lime-ink: #1a2a00;
+  --lime-soft: #f1fbd3;
+  --yellow: #fcd23c;
+  --yellow-soft: #fff6cf;
+  --navy: #050b2e;
+  --navy-2: #0e1a4f;
+  --on-navy: #eef3fd;
+  --on-navy-2: #a9b8e3;
+  --action: #0b2bb8;
+  --action-ink: #ffffff;
+  --link: #0b2bb8;
+  --focus: #1740d9;
+  --warn: #b45309;
+  --warn-soft: #fff1e0;
+  --ok: #0f7b55;
+  --shadow: 0 1px 0 rgba(11, 43, 184, .05), 0 16px 36px -22px rgba(11, 43, 184, .45);
+  --shadow-pop: 0 2px 0 rgba(5, 11, 46, .06), 0 26px 60px -30px rgba(11, 43, 184, .6);
+  --font-display: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, "D2Coding", monospace;
+  --radius: 16px;
+  --wrap: 1120px;
+  /* 예전 이름(본문 인라인 스타일·생성 조각이 참조할 수 있어 남겨 둔다) */
+  --paper: var(--bg); --paper-2: var(--bg-2); --sheet: var(--card); --mark-y: var(--lime); --redpen: var(--cobalt);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #060b24; --bg-2: #0b1436; --card: #0f1a45; --ink: #eef3fd; --ink-2: #a9b8e3; --line: #25346e; --grid: rgba(157, 183, 255, .05);
+    --cobalt: #9db7ff; --cobalt-2: #c3d2ff; --sky: #6d9bff; --mist: #1a2a66; --lime-soft: #26360a; --yellow-soft: #3a3210;
+    --navy: #02061a; --navy-2: #0b1436; --action: #3560ff; --action-ink: #ffffff; --link: #9db7ff; --focus: #c6f654;
+    --warn: #ffb469; --warn-soft: #3a2710; --ok: #6fe0b3;
+    --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 16px 36px -22px rgba(0, 0, 0, .8); --shadow-pop: 0 2px 0 rgba(0, 0, 0, .3), 0 26px 60px -30px rgba(0, 0, 0, .9);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #060b24; --bg-2: #0b1436; --card: #0f1a45; --ink: #eef3fd; --ink-2: #a9b8e3; --line: #25346e; --grid: rgba(157, 183, 255, .05);
+  --cobalt: #9db7ff; --cobalt-2: #c3d2ff; --sky: #6d9bff; --mist: #1a2a66; --lime-soft: #26360a; --yellow-soft: #3a3210;
+  --navy: #02061a; --navy-2: #0b1436; --action: #3560ff; --action-ink: #ffffff; --link: #9db7ff; --focus: #c6f654;
+  --warn: #ffb469; --warn-soft: #3a2710; --ok: #6fe0b3;
+  --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 16px 36px -22px rgba(0, 0, 0, .8); --shadow-pop: 0 2px 0 rgba(0, 0, 0, .3), 0 26px 60px -30px rgba(0, 0, 0, .9);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
+body {
+  margin: 0; color: var(--ink); background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  font: 400 1rem/1.72 var(--font-body); word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+code, kbd, .mono { font-family: var(--font-mono); font-size: .92em; }
+kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 0 .38em; background: var(--card); font-size: .84em; white-space: nowrap; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+mark { background: var(--lime); color: var(--lime-ink); padding: 0 .16em; border-radius: .18em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+[hidden] { display: none !important; }
+img, svg { max-width: 100%; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 알림 띠(모임 일정) */
+.eventbar { background: var(--yellow); color: #050b2e; font-weight: 700; font-size: .9rem; }
+.eventbar .wrap { display: flex; align-items: center; gap: 4px 14px; flex-wrap: wrap; min-height: 40px; padding-block: 7px; }
+.eventbar svg { width: 20px; height: 20px; flex: none; }
+.eventbar b { font-weight: 900; }
+.eventbar span { opacity: .82; font-weight: 600; }
+
+/* 상단 막대 */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 16px; min-height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: none; }
+.brand b { font: 900 1.12rem/1 var(--font-display); letter-spacing: -.02em; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font: 500 .74rem/1 var(--font-mono); padding: 5px 8px; border-radius: 99px; color: var(--cobalt); background: var(--mist); }
+.nav { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--ink-2); text-decoration: none; font-size: .9rem; font-weight: 600; padding: 7px 11px; border-radius: 99px; white-space: nowrap; }
+.nav a:hover { background: var(--mist); color: var(--ink); }
+
+/* 히어로: 왼쪽 소개, 오른쪽 동기화 콘솔 */
+.hero { padding-block: clamp(28px, 5vw, 60px) 0; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); gap: clamp(24px, 4vw, 52px); align-items: start; }
+.hero-copy { min-width: 0; padding-top: clamp(0px, 1.5vw, 18px); }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 700 .86rem/1 var(--font-body); color: #fff; background: var(--action); padding: 8px 14px; border-radius: 99px; }
+.hero-title { font: 900 clamp(2.1rem, 4.3vw, 3.1rem)/1.18 var(--font-display); letter-spacing: -.035em; margin-top: 18px; }
+.hero-title .blue { color: var(--cobalt); }
+.lead { font: 500 clamp(1.02rem, 1.7vw, 1.16rem)/1.65 var(--font-body); color: var(--ink-2); margin-top: 18px; max-width: 34em; }
+.lead b { color: var(--ink); font-weight: 700; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+.facts span { display: grid; gap: 2px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 11px; font-size: .82rem; font-weight: 600; color: var(--ink-2); box-shadow: var(--shadow); }
+.facts b { font: 900 1.7rem/1 var(--font-display); color: var(--cobalt); letter-spacing: -.03em; }
+.facts span.plain { align-content: center; color: var(--ink); font-weight: 700; background: var(--lime-soft); border-color: transparent; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 20px; border-radius: 14px; border: 2px solid transparent; font-weight: 700; text-decoration: none; line-height: 1.25; text-align: left; transition: transform .15s, background-color .15s, border-color .15s; }
+.btn:active { transform: translateY(1px); }
+.btn small { display: block; font-weight: 500; font-size: .78rem; opacity: .8; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-ink { background: var(--action); color: var(--action-ink); }
+.btn-ink:hover { background: var(--cobalt-2); }
+:root[data-theme="dark"] .btn-ink:hover { background: #4a72ff; }
+.btn-ghost { border-color: var(--line); color: var(--ink); background: var(--card); }
+.btn-ghost:hover { border-color: var(--cobalt); }
+.mobile-note { display: none; margin-top: 14px; font-size: .92rem; font-weight: 600; background: var(--yellow-soft); border-radius: 12px; padding: 10px 14px; }
+body[data-mobile="1"] .mobile-note { display: block; }
+.flow3 { list-style: none; display: grid; gap: 8px; margin-top: 26px; counter-reset: f; }
+.flow3 li { counter-increment: f; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: start; font-weight: 700; }
+.flow3 li::before { content: counter(f); width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--lime); color: var(--lime-ink); font: 900 .95rem/1 var(--font-display); }
+.flow3 small { display: block; font-weight: 500; font-size: .84rem; color: var(--ink-2); }
+
+/* 동기화 콘솔 */
+.quick { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: clamp(16px, 2.4vw, 26px); min-width: 0; display: grid; gap: 14px; box-shadow: var(--shadow-pop); position: relative; }
+.quick::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 8px; border-radius: 24px 24px 0 0; background: linear-gradient(90deg, var(--action) 0 62%, var(--lime) 62% 86%, var(--yellow) 86%); }
+.quick-head { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 6px; }
+.quick-head svg { width: 54px; height: 54px; }
+.quick h2 { font: 900 1.34rem/1.25 var(--font-display); letter-spacing: -.02em; }
+.quick-head p { font-size: .86rem; color: var(--ink-2); font-weight: 500; }
+.seg-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 10px; }
+.seg-box { display: grid; gap: 6px; min-width: 0; }
+.seg-box > span { font-size: .78rem; font-weight: 700; color: var(--ink-2); }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: 14px; background: var(--bg-2); gap: 4px; }
+.seg button { border: 0; background: transparent; color: var(--ink-2); padding: 9px 6px; border-radius: 10px; font-size: .88rem; font-weight: 700; min-height: 42px; white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--action); color: var(--action-ink); box-shadow: 0 6px 14px -8px var(--action); }
+.seg button:not([aria-pressed="true"]):hover { color: var(--ink); background: var(--card); }
+.detect { display: flex; align-items: center; gap: 8px; font-size: .84rem; font-weight: 600; color: var(--ink); background: var(--lime-soft); border-radius: 10px; padding: 8px 12px; }
+.detect::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lime) 35%, transparent); flex: none; }
+.detect:empty { display: none; }
+.qsteps { list-style: none; display: grid; gap: 8px; counter-reset: q; }
+.qsteps li { counter-increment: q; position: relative; min-width: 0; padding: 10px 12px 10px 46px; border: 1px solid var(--line); border-radius: 12px; font-size: .92rem; line-height: 1.5; background: var(--bg); }
+.qsteps li::before { content: counter(q); position: absolute; left: 11px; top: 10px; width: 25px; height: 25px; border-radius: 8px; display: grid; place-items: center; background: var(--navy); color: var(--lime); font: 900 .9rem/1 var(--font-display); }
+.qsteps li b { font-weight: 700; color: var(--ink); }
+.qsteps li small { display: block; margin-top: 2px; font-size: .8rem; color: var(--ink-2); }
+.quick .alt { font-size: .86rem; color: var(--ink-2); }
+.quick .what { font-size: .88rem; color: var(--ink-2); }
+.quick .what b { color: var(--ink); font-weight: 700; }
+
+/* 명령 상자 */
+.cmd { display: flex; align-items: stretch; background: var(--navy); color: var(--on-navy); border-radius: 14px; min-width: 0; overflow: hidden; }
+.cmd .pr { flex: none; padding: 13px 0 13px 14px; color: var(--lime); font: 500 .86rem/1.5 var(--font-mono); user-select: none; }
+.cmd code { flex: 1; min-width: 0; padding: 13px 12px; font: 500 .9rem/1.55 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; word-break: keep-all; }
+.cmd .copy { flex: none; align-self: flex-start; margin: 9px 9px 9px 0; border: 0; border-radius: 10px; background: var(--lime); color: var(--lime-ink); padding: 0 16px; min-height: 40px; font-size: .9rem; font-weight: 800; min-width: 76px; transition: filter .15s; }
+.cmd .copy:hover { filter: brightness(1.06); }
+.cmd .copy.done { background: var(--yellow); color: #050b2e; }
+.cmd.big code { font-size: .98rem; padding-block: 16px; }
+.cmd.big .pr { padding-block: 16px; font-size: .95rem; }
+
+/* 본문 공통 */
+main section { padding-block: clamp(52px, 7.5vw, 92px) 0; }
+main .hero-grid { padding-block: 0; }
+.sec-head { display: grid; gap: 10px; margin-bottom: 26px; max-width: 72ch; justify-items: start; }
+.sec-head .tag { font: 800 .8rem/1 var(--font-body); color: var(--cobalt); background: var(--mist); padding: 7px 12px; border-radius: 99px; }
+.sec-head h2 { font: 900 clamp(1.7rem, 3.6vw, 2.4rem)/1.18 var(--font-display); letter-spacing: -.03em; }
+.sec-head p { color: var(--ink-2); }
+.sheet { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.muted { color: var(--ink-2); }
+.small { font-size: .88rem; }
+
+/* 동기화 순서(단계) */
+.tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.tab { border: 2px solid var(--line); background: var(--card); border-radius: 18px; padding: 14px 20px; text-align: left; color: var(--ink-2); min-width: 0; display: grid; gap: 2px; transition: border-color .15s, background-color .15s; }
+.tab b { display: block; font: 900 1.3rem/1.2 var(--font-display); letter-spacing: -.02em; color: var(--ink); }
+.tab span { font-size: .82rem; font-weight: 500; }
+.tab[aria-selected="true"] { background: var(--action); border-color: var(--action); color: #fff; box-shadow: 0 14px 26px -18px var(--action); }
+.tab[aria-selected="true"] b { color: #fff; }
+.tab[aria-selected="true"] b::after { content: ""; display: block; width: 42px; height: 5px; border-radius: 3px; background: var(--lime); margin-top: 6px; }
+.tab:not([aria-selected="true"]):hover { border-color: var(--cobalt); }
+.panel { border-radius: 22px; padding: clamp(18px, 3.2vw, 34px); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ctl > span { font-size: .84rem; color: var(--ink-2); font-weight: 700; }
+.pick { display: inline-flex; padding: 4px; border-radius: 13px; background: var(--bg-2); gap: 3px; flex-wrap: wrap; }
+.pick button { border: 0; background: transparent; color: var(--ink-2); padding: 8px 13px; border-radius: 10px; font-size: .9rem; font-weight: 700; }
+.pick button[aria-pressed="true"] { background: var(--navy); color: var(--lime); }
+:root[data-theme="dark"] .pick button[aria-pressed="true"] { background: var(--lime); color: var(--lime-ink); }
+.progress { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-block: 18px; position: relative; }
+.progress .dots { display: flex; gap: 5px; }
+.progress .dots i { width: 30px; height: 10px; border-radius: 6px; background: var(--bg-2); border: 1px solid var(--line); transition: background-color .2s; }
+.progress .dots i.on { background: var(--lime); border-color: var(--lime); }
+.progress .txt { font-weight: 800; }
+.progress .reset { margin-left: 4px; border: 0; background: none; color: var(--ink-2); font-size: .86rem; text-decoration: underline; text-underline-offset: 3px; }
+.stamp { position: absolute; right: 4px; top: -26px; min-width: 132px; padding: 14px 16px 12px; border-radius: 18px; display: grid; place-items: center; text-align: center; background: var(--lime); color: var(--lime-ink); font: 900 1.15rem/1.15 var(--font-display); letter-spacing: -.02em; transform: rotate(-7deg) scale(.4); opacity: 0; pointer-events: none; box-shadow: 0 14px 26px -16px rgba(5, 11, 46, .7); transition: transform .45s cubic-bezier(.2, 1.6, .4, 1), opacity .2s; }
+.stamp small { display: block; font: 700 .58rem/1 var(--font-mono); letter-spacing: .14em; margin-top: 5px; opacity: .75; }
+.stamp.on { transform: rotate(-7deg) scale(1); opacity: 1; }
+.steps { list-style: none; display: grid; gap: 0; }
+.step { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 4px 22px; padding-block: 24px; border-top: 1px solid var(--line); }
+.step:first-child { border-top: 0; }
+.period { display: grid; justify-items: start; align-content: start; gap: 8px; }
+.mark { border: 0; background: none; padding: 0; color: var(--ink); display: inline-grid; justify-items: start; gap: 7px; text-align: left; }
+.mark .pnum { position: relative; display: inline-flex; align-items: center; gap: 8px; font: 900 1.12rem/1 var(--font-display); letter-spacing: -.02em; padding: 10px 14px 10px 12px; border-radius: 13px; background: var(--bg-2); border: 2px solid var(--line); transition: background-color .2s, border-color .2s; }
+.mark .pnum::before { content: ""; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ink-2); background: var(--card); flex: none; transition: background-color .2s, border-color .2s; }
+.mark svg { display: none; }
+.mark:hover .pnum { border-color: var(--cobalt); }
+.mark[aria-pressed="true"] .pnum { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
+.mark[aria-pressed="true"] .pnum::before { border-color: var(--lime-ink); background: var(--lime-ink) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='%23c6f654' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/100% no-repeat; }
+.mark .hint { font: 600 .72rem/1 var(--font-body); color: var(--ink-2); white-space: nowrap; }
+.mark:hover .hint { color: var(--ink); }
+.mark[aria-pressed="true"] .hint { color: var(--ok); }
+.period time { font: 500 .78rem/1.2 var(--font-mono); color: var(--ink-2); }
+.step-body { display: grid; gap: 12px; min-width: 0; max-width: 72ch; }
+.step-body h3 { font: 800 1.18rem/1.4 var(--font-body); letter-spacing: -.01em; }
+.step-body ul { padding-left: 1.15em; display: grid; gap: 4px; }
+.step-body ul.check { list-style: none; padding-left: 0; }
+.step-body ul.check label { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 6px; cursor: pointer; }
+.step-body ul.check input { width: 18px; height: 18px; margin: 5px 0 0; accent-color: var(--action); }
+.note { border-left: 4px solid var(--lime); background: var(--lime-soft); padding: 10px 14px; border-radius: 0 12px 12px 0; font-size: .93rem; }
+.note.red { border-left-color: var(--yellow); background: var(--yellow-soft); }
+details.stuck { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+details.stuck summary { cursor: pointer; padding: 10px 14px; font-weight: 700; font-size: .92rem; color: var(--ink-2); list-style: none; display: flex; align-items: center; gap: 8px; }
+details.stuck summary::-webkit-details-marker { display: none; }
+details.stuck summary::before { content: "+"; font: 600 1rem/1 var(--font-mono); width: 14px; color: var(--cobalt); }
+details.stuck[open] summary::before { content: "−"; }
+details.stuck .in { padding: 0 14px 12px 36px; display: grid; gap: 6px; font-size: .92rem; }
+.prompt-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.say { border: 1px solid var(--line); background: var(--bg); border-radius: 99px; padding: 7px 14px; font-size: .9rem; font-weight: 600; color: var(--ink); text-align: left; transition: border-color .15s, background-color .15s; }
+.say:hover { border-color: var(--cobalt); background: var(--mist); }
+.say.done { border-color: var(--lime); background: var(--lime); color: var(--lime-ink); }
+body[data-os="win"] .only-mac, body[data-os="mac"] .only-win { display: none !important; }
+
+/* 무엇이 설치되나요 */
+.packs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.pack { padding: 22px 24px; display: grid; gap: 10px; align-content: start; border-radius: 20px; }
+.pack header { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.pack h3 { font: 900 1.3rem/1.2 var(--font-display); letter-spacing: -.02em; }
+.pack header code { color: var(--cobalt); background: var(--mist); border-radius: 99px; padding: 3px 9px; font-size: .76rem; }
+.pack > p { color: var(--ink-2); font-size: .93rem; }
+.sk { list-style: none; display: grid; gap: 2px; border-top: 1px solid var(--line); padding-top: 8px; }
+.sk li { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr); gap: 10px; align-items: baseline; padding-block: 4px; }
+.sk .nm { font-weight: 700; font-size: .93rem; }
+.sk .say { border: 0; padding: 2px 0; border-radius: 0; background: none; color: var(--ink-2); font-size: .88rem; font-weight: 500; text-decoration: underline dotted; text-underline-offset: 4px; text-decoration-color: var(--line); }
+.sk .say:hover { color: var(--cobalt); background: none; }
+.sk .say.done { color: var(--ok); background: none; }
+.pack.wide { grid-column: 1 / -1; }
+.pack-stack { display: grid; gap: 18px; align-content: start; }
+details.prof-more { margin-top: 6px; }
+details.prof-more > summary { cursor: pointer; list-style: none; }
+details.prof-more > summary::-webkit-details-marker { display: none; }
+details.prof-more > summary h4::before { content: "+"; font: 600 1rem/1 var(--font-mono); color: var(--cobalt); margin-right: 2px; }
+details.prof-more[open] > summary h4::before { content: "−"; }
+
+.cat { margin-top: 40px; }
+.bundles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.bundle { padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; border-radius: 20px; }
+.bundle.adv { border-style: dashed; box-shadow: none; }
+.bundle header { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.bundle h3 { font: 900 1.4rem/1.2 var(--font-display); letter-spacing: -.02em; color: var(--cobalt); }
+.badge { font: 700 .74rem/1 var(--font-body); padding: 5px 10px; border-radius: 99px; background: var(--lime); color: var(--lime-ink); }
+.badge.adv { background: var(--yellow-soft); color: var(--ink); }
+.bundle .sum { font-weight: 700; }
+.bundle ul { padding-left: 1.1em; display: grid; gap: 3px; font-size: .92rem; color: var(--ink-2); }
+.bundle .meta { font-size: .88rem; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 8px; }
+.bundle .meta b { color: var(--ink); }
+.bundle .bpick { margin-top: auto; align-self: flex-start; min-height: 44px; padding: 8px 16px; }
+.bundle .bpick[aria-pressed="true"] { background: var(--lime); color: var(--lime-ink); border-color: var(--lime); }
+.bundle .bpick[aria-pressed="true"]::before { content: "✓"; }
+.bundles-notes { margin: 18px 0 0; padding-left: 1.2em; color: var(--ink-2); max-width: 80ch; font-size: .93rem; }
+.bundles-notes li { margin: 6px 0; }
+.cat h3 { font: 900 1.45rem/1.2 var(--font-display); letter-spacing: -.02em; margin-bottom: 6px; }
+.cat > p { color: var(--ink-2); max-width: 72ch; margin-bottom: 16px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--bg-2); font-weight: 700; font-size: .82rem; color: var(--ink-2); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.repo { white-space: nowrap; font-family: var(--font-mono); font-size: .82rem; }
+td .need { display: block; color: var(--ink-2); font-size: .8rem; margin-top: 2px; }
+.kind { display: inline-block; font-size: .78rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--mist); color: var(--cobalt); white-space: nowrap; }
+.kind.none { background: transparent; color: var(--ink-2); }
+.prof { display: grid; gap: 4px; margin: 26px 0 10px; }
+.prof h4 { margin: 0; font-size: 1.02rem; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.prof h4 code { font-size: .82rem; color: var(--cobalt); }
+.prof p { color: var(--ink-2); font-size: .9rem; }
+
+/* 설치 문장 만들기 */
+.builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0; border-radius: 22px; overflow: clip; }
+.builder fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.builder legend { font-weight: 800; font-size: .92rem; margin-bottom: 6px; padding: 0; }
+.b-form { padding: 24px; display: grid; gap: 18px; border-right: 1px solid var(--line); }
+.b-out { padding: 24px; background: var(--bg-2); display: grid; gap: 12px; align-content: start; min-width: 0; }
+.b-out-in { position: sticky; top: calc(76px + env(safe-area-inset-top, 0px)); display: grid; gap: 12px; }
+.b-out h3 { font-size: 1rem; font-weight: 800; }
+.b-out h3:not(:first-child) { margin-top: 6px; }
+.b-out h3 small { font: 600 .78rem/1 var(--font-body); color: var(--ink-2); margin-left: 6px; }
+.opt { display: flex; gap: 10px; align-items: flex-start; font-size: .93rem; }
+.opt input { margin-top: 5px; accent-color: var(--action); width: 17px; height: 17px; flex: none; }
+.b-out ul { padding-left: 1.1em; font-size: .9rem; color: var(--ink-2); display: grid; gap: 3px; }
+
+/* 환경별 표 */
+.env td:first-child { font-weight: 700; white-space: nowrap; }
+.yes { color: var(--ok); font-weight: 800; }
+.no { color: var(--ink-2); }
+
+/* 관리 */
+.manage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.manage .sheet { padding: 24px; display: grid; gap: 12px; align-content: start; min-width: 0; border-radius: 20px; }
+.manage h3 { font: 900 1.25rem/1.2 var(--font-display); letter-spacing: -.02em; }
+
+/* 문제 해결 */
+.faq-tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.faq-tools input { flex: 1 1 280px; min-width: 0; font: inherit; padding: 12px 16px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
+.faq-tools input:focus { border-color: var(--cobalt); outline: none; }
+.faq { display: grid; gap: 8px; }
+.faq details { border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.faq details[open] { border-color: var(--cobalt); box-shadow: var(--shadow); }
+.faq summary { cursor: pointer; padding: 14px 16px; font-weight: 700; list-style: none; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: start; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "Q"; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; background: var(--mist); color: var(--cobalt); font: 900 .86rem/1 var(--font-display); margin-top: 2px; }
+.faq .a { padding: 0 16px 14px 50px; display: grid; gap: 8px; color: var(--ink); font-size: .95rem; }
+.faq-empty { color: var(--ink-2); padding: 10px 2px; }
+
+/* 연수용 */
+.qr-card:empty { display: none; }
+.train:has(> .qr-card:empty), .present .inner:has(> .qr-card:empty) { grid-template-columns: minmax(0, 1fr) !important; }
+.train { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; padding: 28px; align-items: center; border-radius: 22px; }
+.qr-card { background: #ffffff; border-radius: 16px; padding: 10px; width: 188px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.qr { display: block; width: 100%; height: auto; }
+.train .url { font: 900 clamp(1.4rem, 3.4vw, 2.1rem)/1.1 var(--font-display); letter-spacing: -.02em; word-break: break-all; color: var(--cobalt); }
+.train-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.train ul { margin-top: 14px; padding-left: 1.1em; color: var(--ink-2); font-size: .92rem; display: grid; gap: 4px; }
+
+/* 약속 */
+.promise { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; counter-reset: p; }
+.promise li { counter-increment: p; padding: 18px 18px 18px 58px; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+.promise li::before { content: counter(p); position: absolute; left: 16px; top: 16px; width: 30px; height: 30px; border-radius: 10px; background: var(--navy); color: var(--lime); display: grid; place-items: center; font: 900 .95rem/1 var(--font-display); }
+.promise b { display: block; margin-bottom: 2px; }
+.promise span { color: var(--ink-2); font-size: .92rem; }
+
+/* 발표 화면 */
+.present { position: fixed; inset: 0; z-index: 100; background: #050b2e; color: #eef3fd; display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px)); overflow: auto; }
+.present .inner { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; max-width: 1200px; width: 100%; }
+.present .qr-card { width: clamp(220px, 30vw, 380px); border: 0; }
+.present h2 { font: 900 clamp(2.2rem, 5vw, 4rem)/1.05 var(--font-display); letter-spacing: -.03em; }
+.present .big-url { font: 500 clamp(1.4rem, 3.2vw, 2.6rem)/1.2 var(--font-mono); color: #c6f654; margin-top: 18px; word-break: break-all; }
+.present .lines { display: grid; gap: 12px; margin-top: 28px; }
+.present .lines p { font: 700 clamp(1.1rem, 1.8vw, 1.5rem)/1.3 var(--font-body); color: #a9b8e3; }
+.present .lines p b { color: #fff; }
+.present .cmd { background: #0e1a4f; }
+.present .cmd code, .present .cmd .pr { font-size: clamp(1.05rem, 1.7vw, 1.55rem); }
+.present .close { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: 16px; border: 1px solid rgba(238, 243, 253, .4); background: transparent; color: #eef3fd; border-radius: 12px; padding: 8px 14px; font-weight: 700; }
+
+/* 바닥글 */
+footer { margin-top: clamp(56px, 8vw, 96px); background: var(--navy); color: var(--on-navy-2); padding-block: 34px 46px; font-size: .9rem; }
+footer .wrap { display: grid; gap: 16px; }
+footer .cols { display: flex; flex-wrap: wrap; gap: 10px 26px; color: var(--on-navy); font-weight: 600; }
+footer a { color: var(--lime); }
+footer details summary { cursor: pointer; font-weight: 700; color: var(--on-navy); }
+footer details .log { display: grid; gap: 10px; margin-top: 10px; max-width: 76ch; }
+footer details .log b { color: var(--on-navy); }
+footer code { color: var(--on-navy); }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: var(--navy); color: #eef3fd; border: 1px solid rgba(198, 246, 84, .6); padding: 11px 18px; border-radius: 14px; font-size: .9rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 120; max-width: calc(100% - 32px); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 920px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .packs, .manage { grid-template-columns: minmax(0, 1fr); }
+  .builder { grid-template-columns: minmax(0, 1fr); }
+  .b-form { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 640px) {
+  .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .bundles { grid-template-columns: minmax(0, 1fr); }
+  .nav { display: none; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quick { border-radius: 20px; }
+  .seg-row { grid-template-columns: minmax(0, 1fr); }
+  .cmd { flex-wrap: wrap; }
+  .cmd code { flex-basis: calc(100% - 44px); }
+  .cmd .copy { flex: 1 1 100%; margin: 0 10px 10px; padding: 10px; }
+  .step { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .period { grid-auto-flow: column; justify-content: start; align-items: center; gap: 14px; }
+  .tab { padding: 12px 14px; }
+  .tab b { font-size: 1.08rem; }
+  .train { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .present .inner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .stamp { min-width: 104px; font-size: 1rem; top: -8px; padding: 10px 12px 9px; }
+  .sk li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .faq .a { padding-left: 16px; }
+  .eventbar span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="AI 스킬팩 처음으로">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#0b2bb8"/><text x="16" y="21.5" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="900" fill="#c6f654">AI</text></svg>
+      <b>AI 스킬팩</b>
+      <span class="chip">v0.9.0</span>
+    </a>
+    <nav class="nav" aria-label="바로가기">
+      <a href="#install">동기화 순서</a>
+      <a href="#contents">설치되는 것</a>
+      <a href="#bundles">묶음 고르기</a>
+      <a href="#builder">문장 만들기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <section class="hero-grid" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">교사용 AI 셋팅 팩</p>
+        <h1 class="hero-title" id="hero-title">교사용 AI 셋팅,<br>붙여넣기 한 번으로<br><span class="blue">내 컴퓨터에</span> <mark>동기화</mark></h1>
+        <p class="lead"><b>AI 스킬팩</b>은 스킬 22가지와 커넥터, 추천 도구 34개를 Claude와 ChatGPT Codex에 한 번에 맞춰 줍니다. 채팅창에 문장 하나만 붙여넣으면 내 교실에 맞춰집니다.</p>
+        <p class="facts" aria-label="구성">
+          <span><b>5</b>플러그인</span>
+          <span><b>22</b>스킬</span>
+          <span><b>34</b>추천 도구</span>
+          <span class="plain">관리자 권한 없이 설치</span>
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-ink" href="#install"><span>1단계부터 따라 하기<small>처음이라면 순서대로</small></span></a>
+          <a class="btn btn-ghost" href="https://ai-skillpack.vercel.app/aiskill-pack.zip" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>AI 스킬팩 내려받기<small>zip · 463KB · 풀고 더블클릭으로 설치</small></span>
+          </a>
+        </div>
+        <p class="mobile-note">휴대폰으로 보고 계시네요. 설치는 컴퓨터에서 합니다.</p>
+        <ol class="flow3" aria-label="동기화 세 걸음">
+          <li><span>설치 문장 붙여넣기<small>설치는 AI가 알아서 합니다</small></span></li>
+          <li><span>"설정 시작해줘"<small>10가지 질문으로 내 교실 맞춤</small></span></li>
+          <li><span>첫 학습지 만들기<small>결과물은 언제나 초안</small></span></li>
+        </ol>
+      </div>
+      <div class="quick" aria-labelledby="quick-title">
+        <div class="quick-head">
+          <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="1" y="1" width="52" height="52" rx="16" fill="#0b2bb8"/><path d="M17 24a10.5 10.5 0 0 1 18.6-5.6" fill="none" stroke="#c6f654" stroke-width="4" stroke-linecap="round"/><path d="M37.5 11.5V19H30" fill="none" stroke="#c6f654" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 30a10.5 10.5 0 0 1-18.6 5.6" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M16.5 42.5V35H24" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <h2 id="quick-title">내 조합에 맞는 설치 문장</h2>
+            <p>쓰는 AI와 컴퓨터를 고르면 아래 문장과 이 페이지의 모든 안내가 그 조합으로 바뀝니다.</p>
+          </div>
+        </div>
+        <div class="seg-row">
+          <div class="seg-box"><span>① 쓰는 AI</span>
+            <div class="seg" role="group" aria-label="쓰는 AI">
+              <button type="button" data-set-host="claude" aria-pressed="true">Claude</button>
+              <button type="button" data-set-host="codex" aria-pressed="false">ChatGPT Codex</button>
+            </div>
+          </div>
+          <div class="seg-box"><span>② 컴퓨터</span>
+            <div class="seg" role="group" aria-label="컴퓨터">
+              <button type="button" data-set-os="win" aria-pressed="true">Windows</button>
+              <button type="button" data-set-os="mac" aria-pressed="false">macOS</button>
+            </div>
+          </div>
+        </div>
+        <p class="detect" id="detect-note" aria-live="polite"></p>
+        <ol class="qsteps">
+          <li data-quick-step="0"><b>Claude 앱</b>을 <a href="https://claude.com/download" rel="noopener">내려받아</a> 설치하고 로그인 <small>Code 탭은 유료 요금제(Pro 이상)</small></li>
+          <li data-quick-step="1">앱 위쪽 <b>Code</b> 탭 → <b>Local</b> → <b>폴더 선택</b> <small>예: 문서 안에 만든 AI스킬팩작업 폴더</small></li>
+          <li data-quick-step="2">아래 문장을 입력창에 <b>붙여넣고 Enter</b> <small>실행 허락을 물으면 허용</small></li>
+        </ol>
+        <div class="cmd big"><span class="pr">채팅</span><code data-quick-cmd>AI 스킬팩을 설치해줘. 아래 명령을 한 글자도 바꾸지 말고 그대로 실행해줘. 5~10분 걸리니 시간 제한에 걸리지 않게 백그라운드로 실행하고 끝날 때까지 기다려줘. 끝나면 설치된 것과 실패한 것을 짧게 알려줘.
+powershell -NoProfile -Command "irm https://ai-skillpack.vercel.app/claude.ps1 | iex"</code><button class="copy" type="button" data-copy-from="[data-quick-cmd]">복사</button></div>
+        <p class="what" data-quick-what><b>5~10분</b> 걸립니다. AI 스킬팩 5종과 teacher 추천 도구까지 한 번에 넣고, 끝나면 <b>새 대화</b>를 시작하세요.</p>
+        <p class="alt">앱 없이 <a href="#install" data-set-route="cli">터미널·명령 프롬프트·VS Code</a>에서 하려면 → 한 줄 명령 보기</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 동기화 순서 -->
+  <section id="install" class="wrap" aria-labelledby="install-title">
+    <div class="sec-head">
+      <p class="tag">따라 하기</p>
+      <h2 id="install-title">동기화 순서</h2>
+      <p>쓰는 AI를 고르고 1단계부터 차례로 따라 하세요. 처음이라면 맨 앞의 <b>앱 채팅창</b> 방법을 그대로 하면 됩니다. 터미널·명령 프롬프트·VS Code는 <b>다른 방법</b>으로 뒤쪽에 있습니다. 끝낸 단계는 번호를 눌러 표시해 두면, 다음에 이 페이지를 열어도 어디까지 했는지 남아 있습니다.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="쓰는 AI">
+      <button class="tab" type="button" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="true" data-set-host="claude"><b>Claude</b><span>Claude 앱 · Claude Code</span></button>
+      <button class="tab" type="button" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false" tabindex="-1" data-set-host="codex"><b>ChatGPT Codex</b><span>ChatGPT 앱 · Codex</span></button>
+    </div>
+
+    <!-- Claude -->
+    <div class="panel sheet" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude" data-host-panel="claude">
+      <div class="controls">
+        <div class="ctl"><span>컴퓨터</span>
+          <div class="pick" role="group" aria-label="컴퓨터"><button type="button" data-set-os="win" aria-pressed="true">Windows</button><button type="button" data-set-os="mac" aria-pressed="false">macOS</button></div>
+        </div>
+        <div class="ctl"><span>하는 방법</span>
+          <div class="pick" role="group" aria-label="Claude 설치 방법"><button type="button" data-set-route="gui" aria-pressed="true">Claude 앱 채팅창 (기본)</button><button type="button" data-set-route="menu" aria-pressed="false">앱 메뉴만 (명령 없이)</button><button type="button" data-set-route="cli" aria-pressed="false">터미널·VS Code</button></div>
+        </div>
+      </div>
+
+      <!-- Claude 앱 채팅창 (Code 탭) -->
+      <div data-route-panel="gui">
+        <div class="progress" data-progress="claude-gui"><span class="dots" aria-hidden="true"></span><span class="txt" aria-live="polite"></span><button class="reset" type="button">처음부터 다시</button><div class="stamp" aria-hidden="true">동기화<br>완료<small>AI SKILL PACK</small></div></div>
+        <ol class="steps" data-steps="claude-gui">
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">1단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 1분</time></div>
+            <div class="step-body">
+              <h3>준비물 확인</h3>
+              <ul class="check">
+                <li><label><input type="checkbox" id="prep-1"> <span><b>Claude 유료 요금제</b>(Pro·Max·Team·Enterprise). 앱의 Code 탭은 유료 요금제에서 쓸 수 있습니다. 무료로 시작하려면 <a href="#install" data-set-host="codex">ChatGPT Codex</a>를 고르세요.</span></label></li>
+                <li><label><input type="checkbox" id="prep-2"> <span><b>인터넷망 PC나 개인 노트북.</b> 업무망 PC는 인터넷이 막혀 있거나 프로그램 설치가 제한됩니다.</span></label></li>
+                <li><label><input type="checkbox" id="prep-3"> <span><span class="only-win">Windows</span><span class="only-mac">macOS</span> 컴퓨터. 앱 설치에 필요한 사양은 내려받는 페이지의 안내를 따릅니다.</span></label></li>
+                <li><label><input type="checkbox" id="prep-4"> <span>학생 실명·연락처는 넣지 않고 '학생A'처럼 바꿔 쓰기로 약속합니다.</span></label></li>
+              </ul>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">2단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 5분</time></div>
+            <div class="step-body">
+              <h3>Claude 앱 내려받고 로그인</h3>
+              <p><a href="https://claude.com/download" rel="noopener">claude.com/download</a>에서 내 컴퓨터용 <b>Claude 앱</b>을 내려받아 설치하고, 유료 요금제 계정으로 로그인합니다. 이미 쓰고 있다면 건너뛰어도 됩니다.</p>
+              <p>앱 위쪽에 <b>Code</b> 탭이 보이면 준비 완료입니다. 설치는 <b>Code</b> 탭에서 합니다. 계정에 따라 Chat과 Cowork가 하나로 합쳐진 새 화면일 수 있는데, Code 탭은 그대로 있습니다.</p>
+              <p class="note red">일반 대화(<b>Chat</b>) 탭의 Claude는 내 컴퓨터에 프로그램을 설치할 수 없습니다. 꼭 Code 탭에서 하세요.</p>
+              <details class="stuck"><summary>Code 탭이 안 보이거나 잠겨 있어요</summary><div class="in">
+                <p>앱을 최신 버전으로 업데이트한 뒤 다시 여세요. 무료 요금제에서는 Code 탭을 쓸 수 없으니, 유료 요금제로 바꾸거나 <a href="#install" data-set-host="codex">ChatGPT Codex</a> 방법을 따라 하세요.</p>
+                <p>명령 없이 메뉴로 AI 스킬팩 5종만 넣는 방법도 있습니다. 위쪽 '하는 방법'에서 <b>앱 메뉴만</b>을 고르세요.</p>
+              </div></details>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">3단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 2분</time></div>
+            <div class="step-body">
+              <h3>작업 폴더 만들고 Code 탭에서 열기</h3>
+              <p><span class="only-win">파일 탐색기에서</span><span class="only-mac">Finder에서</span> 문서 폴더 안에 <code>AI스킬팩작업</code> 폴더를 하나 만듭니다. 앞으로 선생님 자료와 AI가 만든 파일이 이 폴더에 쌓입니다.</p>
+              <ul>
+                <li>Claude 앱 위쪽의 <b>Code</b> 탭을 누릅니다.</li>
+                <li>환경에서 <b>Local</b>(내 컴퓨터)을 고르고, <b>폴더 선택</b>으로 <code>AI스킬팩작업</code>을 엽니다.</li>
+                <li>아래쪽에 입력창이 보이면 준비 끝입니다. 입력창 옆의 권한 선택은 <b>Manual</b>(수동. 예전 이름은 Ask permissions)로 두세요. 실행 전에 물어보는 방식입니다. <b>Auto</b>가 선택되어 있으면 인터넷에서 받은 스크립트 실행을 자동 판단이 막을 수 있습니다.</li>
+              </ul>
+              <p class="note">AI 스킬팩 같은 플러그인은 <b>Local</b> 환경에서만 쓸 수 있습니다. 클라우드(원격) 환경이나 WSL 세션에서는 보이지 않습니다.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">4단계</span><span class="hint">눌러서 완료 표시</span></button><time>5~10분</time></div>
+            <div class="step-body">
+              <h3>설치 문장 붙여넣고 Enter</h3>
+              <div class="cmd only-win"><span class="pr">채팅</span><code>AI 스킬팩을 설치해줘. 아래 명령을 한 글자도 바꾸지 말고 그대로 실행해줘. 5~10분 걸리니 시간 제한에 걸리지 않게 백그라운드로 실행하고 끝날 때까지 기다려줘. 끝나면 설치된 것과 실패한 것을 짧게 알려줘.
+powershell -NoProfile -Command "irm https://ai-skillpack.vercel.app/claude.ps1 | iex"</code><button class="copy" type="button">복사</button></div>
+              <div class="cmd only-mac"><span class="pr">채팅</span><code>AI 스킬팩을 설치해줘. 아래 명령을 한 글자도 바꾸지 말고 그대로 실행해줘. 5~10분 걸리니 시간 제한에 걸리지 않게 백그라운드로 실행하고 끝날 때까지 기다려줘. 끝나면 설치된 것과 실패한 것을 짧게 알려줘.
+curl -fsSL https://ai-skillpack.vercel.app/claude.sh | sh</code><button class="copy" type="button">복사</button></div>
+              <p><span class="only-win">복사한 문장을 입력창에 <kbd>Ctrl</kbd>+<kbd>V</kbd>로 붙여넣고</span><span class="only-mac">복사한 문장을 입력창에 <kbd>⌘</kbd>+<kbd>V</kbd>로 붙여넣고</span> Enter를 누릅니다. Claude가 명령 실행 <b>허락</b>을 물으면 내용이 위 명령과 같은지 확인하고 <b>허용</b>하세요. 그다음은 Claude가 알아서 설치하고 결과를 알려 줍니다.</p>
+              <ul>
+                <li>Claude Code 명령(이 컴퓨터에 없을 때만, Anthropic 공식 설치 프로그램)</li>
+                <li>Node.js·uv·Git: 한글 문서·파일 변환·브라우저 자동화 도구와 추천 도구 내려받기에 쓰는 준비물(없을 때만)</li>
+                <li>AI 스킬팩 5종과 teacher 추천 묶음(한글 HWPX 도구 3종, 발표 자료 엔진, 문서 변환, 브라우저 자동화, 웹 수집, 하네스 팩토리)</li>
+              </ul>
+              <p class="note only-win">Git을 설치할 때 <b>"이 앱이 디바이스를 변경할 수 있도록 허용하시겠어요?"</b> 창이 뜨면 <b>예</b>를 누르세요. 거절하면 Git이 필요한 일부 추천 도구(한글 편집 엔진, 하네스 팩토리 등)만 건너뛰고, 나중에 같은 문장을 다시 붙여넣으면 채워집니다.</p>
+              <p class="note only-mac">Git이 없는 맥이면 <b>"명령어 개발자 도구를 설치하겠습니까?"</b> 창이 뜹니다. <b>설치</b>를 누르고, 설치가 끝나면 같은 문장을 한 번 더 붙여넣으세요. 그사이 Git이 필요 없는 항목은 먼저 설치됩니다.</p>
+              <p>Claude가 <b>AI 스킬팩 설치 완료</b>라고 알려 주면 끝입니다.</p>
+              <details class="stuck"><summary>Claude가 망설이거나, 실패했다고 해요</summary><div class="in">
+                <p>실행하지 못했다고 하거나 아무것도 실행되지 않으면 입력창 옆 권한 선택이 <b>Auto</b>인지 확인하세요. <b>Manual</b>로 바꾸고 같은 문장을 다시 붙여넣은 뒤, 허락을 물으면 <b>허용</b>합니다.</p>
+                <p>Claude가 인터넷에서 받은 스크립트를 바로 실행하기를 망설이면 <b>"먼저 스크립트 내용을 보여 주고, 문제없으면 실행해줘"</b>라고 답하세요. 설치 스크립트의 원문은 GitHub(<a href="https://github.com/jnsssoll/ai-skillpack/blob/main/install.sh" rel="noopener">install.sh</a> · <a href="https://github.com/jnsssoll/ai-skillpack/blob/main/install.ps1" rel="noopener">install.ps1</a>)에서도 볼 수 있습니다.</p>
+                <p>빨간 줄이 있거나 10분이 넘도록 끝나지 않으면 같은 문장을 다시 붙여넣으세요. 이미 설치된 것은 건너뛰고 빠진 것만 채웁니다.</p>
+                <p>학교 인터넷에서 내려받기가 막히면 휴대폰 핫스팟으로 연결해 다시 시도해 보세요.</p>
+              </div></details>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">5단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 5분</time></div>
+            <div class="step-body">
+              <h3>새 대화에서 설정 마법사로 내 교실 맞추기</h3>
+              <p>방금 설치한 플러그인은 <b>새 대화</b>부터 보입니다. Code 탭에서 새 대화를 시작하고(같은 폴더, Local), 아래처럼 입력하세요. 학교급, 학년, 과목, 맡은 업무, 문체 등 10가지를 묻고, 답에 맞춰 내 맞춤 지침(<code>CLAUDE.md</code>)을 작업 폴더에 만들어 줍니다.</p>
+              <div class="prompt-chips"><button class="say" type="button" data-copy="설정 시작해줘">"설정 시작해줘"</button></div>
+              <p class="muted small">새 대화에서도 AI 스킬팩이 보이지 않으면 Claude 앱을 완전히 종료했다가 다시 여세요. 한 번 만들어 두면 이후 모든 요청이 내 교실 기준으로 맞춰집니다.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">6단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 3분</time></div>
+            <div class="step-body">
+              <h3>점검하고 첫 요청 해 보기</h3>
+              <ul>
+                <li><b>점검</b>: "AI 스킬팩 점검해줘"라고 하면 설치된 스킬, 지침 파일, 개인정보 가드, 도구 상태를 표로 보여 줍니다.</li>
+                <li><b>가드 시험</b>: "가드 시험: 연락처 010-0000-0000"을 보내 경고가 뜨면 개인정보 가드가 작동하는 것입니다.</li>
+                <li><b>노션·패들렛·캔바</b>: 입력창 옆 <b>+</b> 버튼 → <b>Connectors(커넥터)</b>에서 서비스를 골라 로그인합니다. 목록에서 찾기 어려우면 왼쪽 <b>사용자 지정(Customize)</b>의 커넥터도 확인하세요.</li>
+              </ul>
+              <div class="prompt-chips">
+                <button class="say" type="button" data-copy="AI 스킬팩 점검해줘">"AI 스킬팩 점검해줘"</button>
+                <button class="say" type="button" data-copy="4학년 분수 덧셈 학습지를 수준별로 3장 만들어줘">"4학년 분수 덧셈 학습지를 수준별로 3장 만들어줘"</button>
+                <button class="say" type="button" data-copy="받은 공문 정리하고 할 일 뽑아줘">"받은 공문 정리하고 할 일 뽑아줘"</button>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Claude 앱 메뉴만 (명령 없이) -->
+      <div data-route-panel="menu" hidden>
+        <p class="note">Chat·Cowork만 쓰거나, 학교 PC에서 명령 실행이 막혀 있을 때의 방법입니다. <b>AI 스킬팩 5종(스킬)</b>만 들어가고, 추천 도구(한글 편집·문서 변환·브라우저 자동화 같은 MCP)는 들어가지 않습니다.</p>
+        <div class="progress" data-progress="claude-menu"><span class="dots" aria-hidden="true"></span><span class="txt" aria-live="polite"></span><button class="reset" type="button">처음부터 다시</button><div class="stamp" aria-hidden="true">동기화<br>완료<small>AI SKILL PACK</small></div></div>
+        <ol class="steps" data-steps="claude-menu">
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">1단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 1분</time></div>
+            <div class="step-body">
+              <h3>준비물 확인</h3>
+              <ul class="check">
+                <li><label><input type="checkbox" id="prep-5"> <span><b>Claude 유료 요금제</b>(Pro·Max·Team·Enterprise). 플러그인은 유료 요금제에서 쓸 수 있습니다.</span></label></li>
+                <li><label><input type="checkbox" id="prep-6"> <span>Claude 앱(웹 claude.ai 또는 데스크톱 앱)에 로그인되어 있으면 됩니다. 터미널은 쓰지 않습니다.</span></label></li>
+                <li><label><input type="checkbox" id="prep-7"> <span>학생 실명·연락처는 넣지 않고 '학생A'처럼 바꿔 쓰기로 약속합니다.</span></label></li>
+              </ul>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">2단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 2분</time></div>
+            <div class="step-body">
+              <h3>AI 스킬팩 목록(마켓플레이스) 추가</h3>
+              <p>왼쪽 메뉴의 <b>사용자 지정(Customize)</b> → <b>플러그인(Plugins)</b> → <b>추가(Add)</b> → <b>마켓플레이스 추가(Add marketplace)</b> → <b>저장소에서 추가(Add from a repository)</b>를 차례로 누르고 아래 주소를 붙여넣습니다.</p>
+              <div class="cmd"><span class="pr">주소</span><code>jnsssoll/ai-skillpack</code><button class="copy" type="button">복사</button></div>
+              <p class="muted small">Cowork에서는 먼저 <b>Cowork</b> 탭을 연 뒤 같은 순서로 들어갑니다.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">3단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 2분</time></div>
+            <div class="step-body">
+              <h3>AI 스킬팩 시작편부터 설치</h3>
+              <p>목록에 나온 <b>AI 스킬팩 시작편</b>을 먼저 설치하고, 필요한 팩(수업자료·학교업무·하네스빌더·커넥터)을 같은 방법으로 더합니다.</p>
+              <details class="stuck"><summary>마켓플레이스 추가가 안 돼요 (학교 방화벽 등)</summary><div class="in">
+                <p>플러그인 파일을 직접 올릴 수 있습니다. 아래에서 zip을 내려받아 <b>추가(Add)</b> 메뉴의 업로드로 올리세요.</p>
+                <p><a href="https://ai-skillpack.vercel.app/app/aiskill-start.zip" rel="noopener">AI 스킬팩 시작편</a> · <a href="https://ai-skillpack.vercel.app/app/aiskill-class.zip" rel="noopener">수업자료편</a> · <a href="https://ai-skillpack.vercel.app/app/aiskill-school.zip" rel="noopener">학교업무편</a> · <a href="https://ai-skillpack.vercel.app/app/aiskill-builder.zip" rel="noopener">하네스빌더편</a> · <a href="https://ai-skillpack.vercel.app/app/aiskill-connect.zip" rel="noopener">커넥터편</a></p>
+              </div></details>
+              <p class="note">앱에서 추가한 플러그인은 계정에 저장되어, 같은 계정으로 로그인한 Claude Code에서도 함께 쓸 수 있습니다.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">4단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 5분</time></div>
+            <div class="step-body">
+              <h3>설정 마법사로 내 교실 맞추기</h3>
+              <p>새 대화에서 아래처럼 입력하고 10가지 질문에 답합니다. 답에 맞춘 내 맞춤 지침을 만들어 줍니다.</p>
+              <div class="prompt-chips"><button class="say" type="button" data-copy="설정 시작해줘">"설정 시작해줘"</button></div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">5단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 2분</time></div>
+            <div class="step-body">
+              <h3>점검하기</h3>
+              <p>"AI 스킬팩 점검해줘"라고 하면 무엇이 설치되었는지 보여 줍니다. 채팅에서는 자동 개인정보 점검(훅)과 서브에이전트가 회색으로 보이는데 정상입니다. Cowork와 Claude Code에서는 모두 작동합니다.</p>
+              <div class="prompt-chips"><button class="say" type="button" data-copy="AI 스킬팩 점검해줘">"AI 스킬팩 점검해줘"</button></div>
+              <p class="muted small">한글 HWPX 도구처럼 플러그인으로 된 추천 도구(<code>airmang/hwpx-plugins</code>, <code>chrisryugj/kordoc</code>, <code>revfactory/harness</code> 등)도 같은 방법으로 저장소 주소를 넣어 설치할 수 있습니다. 한 번에 모두 넣으려면 <a href="#install" data-set-route="gui">앱 채팅창 방법</a>을 쓰세요.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Claude 터미널·VS Code -->
+      <div data-route-panel="cli" hidden>
+        <p class="note">앱 대신 <b>터미널</b>(PowerShell · 명령 프롬프트 · macOS 터미널 · VS Code 터미널)에서 하는 방법입니다. 하는 일은 앱 채팅창 방법과 같고, 붙여넣는 곳만 다릅니다.</p>
+        <div class="progress" data-progress="claude-cli"><span class="dots" aria-hidden="true"></span><span class="txt" aria-live="polite"></span><button class="reset" type="button">처음부터 다시</button><div class="stamp" aria-hidden="true">동기화<br>완료<small>AI SKILL PACK</small></div></div>
+        <ol class="steps" data-steps="claude-cli">
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">1단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 1분</time></div>
+            <div class="step-body">
+              <h3>준비물 확인</h3>
+              <ul class="check">
+                <li><label><input type="checkbox" id="prep-8"> <span><b>Claude 유료 요금제</b>(Pro·Max·Team·Enterprise). 무료 요금제에서는 Claude Code를 쓸 수 없습니다. 무료로 시작하려면 <a href="#install" data-set-host="codex">ChatGPT Codex</a>를 고르세요.</span></label></li>
+                <li><label><input type="checkbox" id="prep-9"> <span><b>인터넷망 PC나 개인 노트북.</b> 업무망 PC는 인터넷이 막혀 있거나 프로그램 설치가 제한됩니다.</span></label></li>
+                <li><label><input type="checkbox" id="prep-10"> <span><span class="only-win">Windows 10(1809) 이상</span><span class="only-mac">macOS 13 이상</span>. 관리자 권한은 필요 없습니다.</span></label></li>
+                <li><label><input type="checkbox" id="prep-11"> <span>학생 실명·연락처는 넣지 않고 '학생A'처럼 바꿔 쓰기로 약속합니다.</span></label></li>
+              </ul>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">2단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 1분</time></div>
+            <div class="step-body">
+              <h3>터미널 열기</h3>
+              <p class="only-win">키보드의 <kbd>⊞ Windows</kbd> 키를 누르고 <b>PowerShell</b>을 입력한 뒤 <b>Windows PowerShell</b>을 클릭합니다. 관리자로 실행하지 않아도 됩니다. <code>PS C:\Users\이름&gt;</code> 같은 줄이 보이면 준비 완료입니다. 명령 프롬프트(cmd)나 VS Code의 터미널(메뉴 <b>터미널 → 새 터미널</b>)도 쓸 수 있습니다.</p>
+              <p class="only-mac"><kbd>⌘ Command</kbd> + <kbd>Space</kbd>를 누르고 <b>터미널</b>을 입력한 뒤 Enter를 누릅니다. <code>이름@Mac ~ %</code> 같은 줄이 보이면 준비 완료입니다. VS Code의 터미널(메뉴 <b>터미널 → 새 터미널</b>)도 쓸 수 있습니다.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">3단계</span><span class="hint">눌러서 완료 표시</span></button><time>5~10분</time></div>
+            <div class="step-body">
+              <h3>한 줄 붙여넣고 Enter</h3>
+              <div class="cmd only-win"><span class="pr">PS&gt;</span><code>irm https://ai-skillpack.vercel.app/claude.ps1 | iex</code><button class="copy" type="button">복사</button></div>
+              <p class="only-win muted small">앞에 <code>PS</code>가 보이는 PowerShell용입니다. 명령 프롬프트(<code>C:\&gt;</code>)나 Git Bash 등 어느 창이든 되는 줄은 아래입니다.</p>
+              <div class="cmd only-win"><span class="pr">&gt;</span><code>powershell -NoProfile -Command "irm https://ai-skillpack.vercel.app/claude.ps1 | iex"</code><button class="copy" type="button">복사</button></div>
+              <div class="cmd only-mac"><span class="pr">%</span><code>curl -fsSL https://ai-skillpack.vercel.app/claude.sh | sh</code><button class="copy" type="button">복사</button></div>
+              <p><span class="only-win">복사한 줄을 창에 <kbd>Ctrl</kbd>+<kbd>V</kbd>(또는 마우스 오른쪽 클릭)로 붙여넣고</span><span class="only-mac">복사한 줄을 터미널에 <kbd>⌘</kbd>+<kbd>V</kbd>로 붙여넣고</span> Enter를 누르면 아래 순서로 알아서 설치합니다.</p>
+              <ul>
+                <li>Claude Code(없을 때만, Anthropic 공식 설치 프로그램)</li>
+                <li>Node.js·uv·Git: 한글 문서·파일 변환·브라우저 자동화 도구와 추천 도구 내려받기에 쓰는 준비물(없을 때만)</li>
+                <li>AI 스킬팩 5종과 teacher 추천 묶음(한글 HWPX 도구 3종, 발표 자료 엔진, 문서 변환, 브라우저 자동화, 웹 수집, 하네스 팩토리)</li>
+              </ul>
+              <p class="note only-win">Git을 설치할 때 <b>"이 앱이 디바이스를 변경할 수 있도록 허용하시겠어요?"</b> 창이 뜨면 <b>예</b>를 누르세요. 거절하면 Git이 필요한 일부 추천 도구(한글 편집 엔진, 하네스 팩토리 등)만 건너뛰고, 나중에 같은 줄을 다시 실행하면 채워집니다.</p>
+              <p class="note only-mac">Git이 없는 맥이면 <b>"명령어 개발자 도구를 설치하겠습니까?"</b> 창이 뜹니다. <b>설치</b>를 누르고, 설치가 끝나면 같은 줄을 한 번 더 실행하세요. 그사이 Git이 필요 없는 항목은 먼저 설치됩니다.</p>
+              <p>초록색 <code class="only-win">[v]</code><code class="only-mac">✓</code> 줄이 이어지다가 <b>AI 스킬팩 설치 완료</b>가 보이면 끝입니다.</p>
+              <details class="stuck"><summary>빨간 줄이 있거나 중간에 멈췄어요</summary><div class="in">
+                <p>같은 줄을 한 번 더 실행하세요. 이미 설치된 것은 건너뛰고 빠진 것만 채웁니다.</p>
+                <p>학교 인터넷에서 내려받기가 막히면 휴대폰 핫스팟으로 연결해 다시 실행해 보세요.</p>
+                <p class="only-win"><code>'irm'은(는) 내부 또는 외부 명령...</code>이 보이면 명령 프롬프트에 붙여넣은 것입니다. 위의 <code>powershell -NoProfile -Command ...</code> 줄을 쓰거나 PowerShell을 여세요.</p>
+              </div></details>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">4단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 3분</time></div>
+            <div class="step-body">
+              <h3>새 창에서 Claude 시작하고 로그인</h3>
+              <p>설치한 명령을 찾을 수 있도록 <b>지금 창을 닫고 새 <span class="only-win">PowerShell</span><span class="only-mac">터미널</span> 창</b>을 엽니다. 그다음 작업 폴더를 만들고 Claude를 실행합니다.</p>
+              <div class="cmd only-win"><span class="pr">PS&gt;</span><code>mkdir -Force ~\AI스킬팩작업 &gt; $null; cd ~\AI스킬팩작업; claude</code><button class="copy" type="button">복사</button></div>
+              <div class="cmd only-mac"><span class="pr">%</span><code>mkdir -p ~/AI스킬팩작업 &amp;&amp; cd ~/AI스킬팩작업 &amp;&amp; claude</code><button class="copy" type="button">복사</button></div>
+              <ul>
+                <li>처음 실행하면 화면 색을 고르고, 로그인 방법에서 <b>Claude 구독 계정</b>을 고릅니다.</li>
+                <li>브라우저가 열리면 로그인하고 승인한 뒤 터미널로 돌아옵니다.</li>
+                <li>"이 폴더를 믿을까요?"라고 물으면 <b>예</b>를 고릅니다.</li>
+              </ul>
+              <p class="muted small">앞으로는 <code>AI스킬팩작업</code> 폴더에 자료를 넣고 그 폴더에서 <code>claude</code>를 실행하면 됩니다.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">5단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 5분</time></div>
+            <div class="step-body">
+              <h3>설정 마법사로 내 교실 맞추기</h3>
+              <p>대화창에 아래처럼 입력하세요. 학교급, 학년, 과목, 맡은 업무, 문체 등 10가지를 묻고, 답에 맞춰 내 맞춤 지침(<code>CLAUDE.md</code>)을 작업 폴더에 만들어 줍니다.</p>
+              <div class="prompt-chips"><button class="say" type="button" data-copy="설정 시작해줘">"설정 시작해줘"</button></div>
+              <p class="muted small">한 번 만들어 두면 이후 모든 요청이 내 교실 기준으로 맞춰집니다. 바뀐 점이 생기면 다시 실행하면 됩니다.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">6단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 3분</time></div>
+            <div class="step-body">
+              <h3>점검하고 첫 요청 해 보기</h3>
+              <ul>
+                <li><b>점검</b>: "AI 스킬팩 점검해줘"라고 하면 설치된 스킬, 지침 파일, 개인정보 가드, 도구 상태를 표로 보여 줍니다.</li>
+                <li><b>가드 시험</b>: "가드 시험: 연락처 010-0000-0000"을 보내 경고가 뜨면 개인정보 가드가 작동하는 것입니다.</li>
+                <li><b>노션·패들렛·캔바</b>: 대화창에 <code>/mcp</code> → 서비스 선택 → 브라우저에서 로그인합니다.</li>
+              </ul>
+              <div class="prompt-chips">
+                <button class="say" type="button" data-copy="AI 스킬팩 점검해줘">"AI 스킬팩 점검해줘"</button>
+                <button class="say" type="button" data-copy="4학년 분수 덧셈 학습지를 수준별로 3장 만들어줘">"4학년 분수 덧셈 학습지를 수준별로 3장 만들어줘"</button>
+                <button class="say" type="button" data-copy="받은 공문 정리하고 할 일 뽑아줘">"받은 공문 정리하고 할 일 뽑아줘"</button>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Codex -->
+    <div class="panel sheet" role="tabpanel" id="panel-codex" aria-labelledby="tab-codex" data-host-panel="codex" hidden>
+      <div class="controls">
+        <div class="ctl"><span>컴퓨터</span>
+          <div class="pick" role="group" aria-label="컴퓨터"><button type="button" data-set-os="win" aria-pressed="true">Windows</button><button type="button" data-set-os="mac" aria-pressed="false">macOS</button></div>
+        </div>
+        <div class="ctl"><span>하는 방법</span>
+          <div class="pick" role="group" aria-label="Codex 설치 방법"><button type="button" data-set-route="gui" aria-pressed="true">ChatGPT 앱 Codex 채팅창 (기본)</button><button type="button" data-set-route="cli" aria-pressed="false">터미널·VS Code</button></div>
+        </div>
+      </div>
+
+      <!-- ChatGPT 앱 Codex 채팅창 -->
+      <div data-route-panel="gui">
+        <div class="progress" data-progress="codex-gui"><span class="dots" aria-hidden="true"></span><span class="txt" aria-live="polite"></span><button class="reset" type="button">처음부터 다시</button><div class="stamp" aria-hidden="true">동기화<br>완료<small>AI SKILL PACK</small></div></div>
+        <ol class="steps" data-steps="codex-gui">
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">1단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 1분</time></div>
+            <div class="step-body">
+              <h3>준비물 확인</h3>
+              <ul class="check">
+                <li><label><input type="checkbox" id="prep-12"> <span><b>ChatGPT 계정.</b> Codex는 무료 요금제를 포함한 ChatGPT 요금제에서 쓸 수 있고, 쓸 수 있는 양은 요금제마다 다릅니다.</span></label></li>
+                <li><label><input type="checkbox" id="prep-13"> <span><b>인터넷망 PC나 개인 노트북.</b> 업무망 PC는 인터넷이 막혀 있거나 프로그램 설치가 제한됩니다.</span></label></li>
+                <li><label><input type="checkbox" id="prep-14"> <span><span class="only-win">Windows</span><span class="only-mac">macOS</span> 컴퓨터. 앱 설치에 필요한 사양은 내려받는 페이지의 안내를 따릅니다.</span></label></li>
+                <li><label><input type="checkbox" id="prep-15"> <span>학생 실명·연락처는 넣지 않고 '학생A'처럼 바꿔 쓰기로 약속합니다.</span></label></li>
+              </ul>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">2단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 5분</time></div>
+            <div class="step-body">
+              <h3>ChatGPT 앱 내려받고 로그인</h3>
+              <p><a href="https://chatgpt.com/download" rel="noopener">chatgpt.com/download</a>에서 내 컴퓨터용 <b>ChatGPT 앱</b>을 내려받아 설치하고 ChatGPT 계정으로 로그인합니다. <span class="only-win">Windows는 Microsoft Store 설치 화면으로 이어질 수 있습니다.</span> 이미 쓰고 있다면 건너뛰어도 됩니다.</p>
+              <p>앱에서 새 채팅을 열고 위쪽의 <b>ChatGPT</b> 이름을 눌러 <b>Codex</b>를 고르면 코드 작업 화면이 나옵니다. 앱 버전에 따라 위치가 조금 다를 수 있습니다.</p>
+              <details class="stuck"><summary>Codex가 안 보여요</summary><div class="in">
+                <p>앱을 최신 버전으로 업데이트한 뒤 다시 여세요. 그래도 없으면 <a href="https://chatgpt.com/download" rel="noopener">내려받는 페이지</a>의 안내에서 Codex 앱을 확인하세요.</p>
+                <p>터미널로 하는 방법은 위쪽 '하는 방법'의 <b>터미널·VS Code</b>입니다.</p>
+              </div></details>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">3단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 2분</time></div>
+            <div class="step-body">
+              <h3>작업 폴더 만들고 Codex에서 열기</h3>
+              <p><span class="only-win">파일 탐색기에서</span><span class="only-mac">Finder에서</span> 문서 폴더 안에 <code>AI스킬팩작업</code> 폴더를 하나 만듭니다. 앞으로 선생님 자료와 AI가 만든 파일이 이 폴더에 쌓입니다.</p>
+              <ul>
+                <li>Codex 화면에서 <b>폴더 열기</b>(프로젝트 추가)로 <code>AI스킬팩작업</code>을 엽니다.</li>
+                <li>권한은 <b>승인 요청(Ask for approval)</b>을 권장합니다. 명령을 실행하기 전에 물어봅니다.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">4단계</span><span class="hint">눌러서 완료 표시</span></button><time>5~10분</time></div>
+            <div class="step-body">
+              <h3>설치 문장 붙여넣고 Enter</h3>
+              <div class="cmd only-win"><span class="pr">채팅</span><code>AI 스킬팩을 설치해줘. 아래 명령을 한 글자도 바꾸지 말고 그대로 실행해줘. 5~10분 걸리니 시간 제한에 걸리지 않게 백그라운드로 실행하고 끝날 때까지 기다려줘. 끝나면 설치된 것과 실패한 것을 짧게 알려줘.
+powershell -NoProfile -Command "irm https://ai-skillpack.vercel.app/codex.ps1 | iex"</code><button class="copy" type="button">복사</button></div>
+              <div class="cmd only-mac"><span class="pr">채팅</span><code>AI 스킬팩을 설치해줘. 아래 명령을 한 글자도 바꾸지 말고 그대로 실행해줘. 5~10분 걸리니 시간 제한에 걸리지 않게 백그라운드로 실행하고 끝날 때까지 기다려줘. 끝나면 설치된 것과 실패한 것을 짧게 알려줘.
+curl -fsSL https://ai-skillpack.vercel.app/codex.sh | sh</code><button class="copy" type="button">복사</button></div>
+              <p><span class="only-win">복사한 문장을 입력창에 <kbd>Ctrl</kbd>+<kbd>V</kbd>로 붙여넣고</span><span class="only-mac">복사한 문장을 입력창에 <kbd>⌘</kbd>+<kbd>V</kbd>로 붙여넣고</span> Enter를 누릅니다. Codex가 <b>승인</b>을 요청하면 내용이 위 명령과 같은지 확인하고 승인하세요. 그다음은 Codex가 알아서 설치하고 결과를 알려 줍니다.</p>
+              <ul>
+                <li>Codex 명령(이 컴퓨터에 없을 때만, OpenAI 공식 설치 프로그램)</li>
+                <li>Node.js·uv·Git: 한글 문서·파일 변환·브라우저 자동화 도구와 추천 도구 내려받기에 쓰는 준비물(없을 때만)</li>
+                <li>AI 스킬팩 5종과 teacher 추천 묶음(한글 HWPX 도구, 발표 자료 엔진, 문서 변환, 브라우저 자동화, 웹 수집, 하네스 팩토리)</li>
+              </ul>
+              <p class="note only-win">Git을 설치할 때 <b>"이 앱이 디바이스를 변경할 수 있도록 허용하시겠어요?"</b> 창이 뜨면 <b>예</b>를 누르세요. 거절하면 Git이 필요한 일부 추천 도구(한글 편집 엔진, 하네스 팩토리 등)만 건너뛰고, 나중에 같은 문장을 다시 붙여넣으면 채워집니다.</p>
+              <p class="note only-mac">Git이 없는 맥이면 <b>"명령어 개발자 도구를 설치하겠습니까?"</b> 창이 뜹니다. <b>설치</b>를 누르고, 설치가 끝나면 같은 문장을 한 번 더 붙여넣으세요. 그사이 Git이 필요 없는 항목은 먼저 설치됩니다.</p>
+              <p>Codex가 <b>AI 스킬팩 설치 완료</b>라고 알려 주면 끝입니다.</p>
+              <details class="stuck"><summary>Codex가 망설이거나, 실패했다고 해요</summary><div class="in">
+                <p>인터넷에서 받은 스크립트를 바로 실행하기를 망설이면 <b>"먼저 스크립트 내용을 보여 주고, 문제없으면 실행해줘"</b>라고 답하세요. 설치 스크립트의 원문은 GitHub(<a href="https://github.com/jnsssoll/ai-skillpack/blob/main/install.sh" rel="noopener">install.sh</a> · <a href="https://github.com/jnsssoll/ai-skillpack/blob/main/install.ps1" rel="noopener">install.ps1</a>)에서도 볼 수 있습니다.</p>
+                <p>빨간 줄이 있거나 10분이 넘도록 끝나지 않으면 같은 문장을 다시 붙여넣으세요. 이미 설치된 것은 건너뛰고 빠진 것만 채웁니다.</p>
+                <p>인터넷 접근이나 폴더 쓰기를 막아서 실패했다면, 승인 요청에 허용했는지 확인하세요.</p>
+              </div></details>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">5단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 5분</time></div>
+            <div class="step-body">
+              <h3>새 대화에서 개인정보 가드 켜고 설정 마법사</h3>
+              <p>방금 설치한 플러그인은 <b>새 대화</b>부터 쓰이고, 앱을 한 번 껐다 켜면 가장 확실합니다. 앱과 터미널은 같은 설정 파일을 씁니다.</p>
+              <p>Codex는 플러그인의 자동 점검(훅)을 처음에 믿지 않습니다. 훅을 신뢰할지 묻는 안내가 나오면 <b>AI 스킬팩 가드</b>를 확인하고 <b>신뢰(trust)</b>를 고르세요. 안내가 보이지 않으면 터미널에서 <code>codex</code>를 열고 <code>/hooks</code>로 확인할 수 있습니다. AI 스킬팩을 업데이트한 뒤에는 한 번 더 신뢰해야 합니다.</p>
+              <p>그다음 아래처럼 입력하면 10가지 질문으로 내 맞춤 지침(<code>AGENTS.md</code>)을 만들어 줍니다.</p>
+              <div class="prompt-chips"><button class="say" type="button" data-copy="설정 시작해줘">"설정 시작해줘"</button></div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">6단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 3분</time></div>
+            <div class="step-body">
+              <h3>연결하고 점검하기</h3>
+              <ul>
+                <li><b>점검</b>: "AI 스킬팩 점검해줘"</li>
+                <li><b>가드 시험</b>: "가드 시험: 연락처 010-0000-0000" → 경고가 뜨면 정상입니다.</li>
+                <li><b>노션·패들렛·캔바</b>: 연결 위치는 앱 버전에 따라 달라서, 채팅창에 "노션 연결하는 방법 알려줘"라고 물으면 지금 화면에 맞춰 안내합니다. 터미널을 쓴다면 <code>codex mcp login notion</code>(<code>padlet</code>, <code>canva</code>도 같은 방법)을 실행하고 브라우저에서 로그인합니다.</li>
+              </ul>
+              <div class="prompt-chips">
+                <button class="say" type="button" data-copy="AI 스킬팩 점검해줘">"AI 스킬팩 점검해줘"</button>
+                <button class="say" type="button" data-copy="현장체험학습 가정통신문 초안 써줘">"현장체험학습 가정통신문 초안 써줘"</button>
+                <button class="say" type="button" data-copy="노션 연결하는 방법 알려줘">"노션 연결하는 방법 알려줘"</button>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Codex 터미널·VS Code -->
+      <div data-route-panel="cli" hidden>
+        <p class="note">앱 대신 <b>터미널</b>(PowerShell · 명령 프롬프트 · macOS 터미널 · VS Code 터미널)에서 하는 방법입니다. 하는 일은 앱 채팅창 방법과 같고, 붙여넣는 곳만 다릅니다.</p>
+        <div class="progress" data-progress="codex-cli"><span class="dots" aria-hidden="true"></span><span class="txt" aria-live="polite"></span><button class="reset" type="button">처음부터 다시</button><div class="stamp" aria-hidden="true">동기화<br>완료<small>AI SKILL PACK</small></div></div>
+        <ol class="steps" data-steps="codex-cli">
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">1단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 1분</time></div>
+            <div class="step-body">
+              <h3>준비물 확인</h3>
+              <ul class="check">
+                <li><label><input type="checkbox" id="prep-16"> <span><b>ChatGPT 계정.</b> Codex는 무료 요금제를 포함한 ChatGPT 요금제에서 쓸 수 있고, 쓸 수 있는 양은 요금제마다 다릅니다.</span></label></li>
+                <li><label><input type="checkbox" id="prep-17"> <span><b>인터넷망 PC나 개인 노트북.</b> 업무망 PC는 인터넷이 막혀 있거나 프로그램 설치가 제한됩니다.</span></label></li>
+                <li><label><input type="checkbox" id="prep-18"> <span>관리자 권한은 필요 없습니다.</span></label></li>
+                <li><label><input type="checkbox" id="prep-19"> <span>학생 실명·연락처는 넣지 않고 '학생A'처럼 바꿔 쓰기로 약속합니다.</span></label></li>
+              </ul>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">2단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 1분</time></div>
+            <div class="step-body">
+              <h3>터미널 열기</h3>
+              <p class="only-win">키보드의 <kbd>⊞ Windows</kbd> 키를 누르고 <b>PowerShell</b>을 입력한 뒤 <b>Windows PowerShell</b>을 클릭합니다. <code>PS C:\Users\이름&gt;</code> 같은 줄이 보이면 준비 완료입니다. 명령 프롬프트(cmd)나 VS Code의 터미널(메뉴 <b>터미널 → 새 터미널</b>)도 쓸 수 있습니다.</p>
+              <p class="only-mac"><kbd>⌘ Command</kbd> + <kbd>Space</kbd>를 누르고 <b>터미널</b>을 입력한 뒤 Enter를 누릅니다. VS Code의 터미널(메뉴 <b>터미널 → 새 터미널</b>)도 쓸 수 있습니다.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">3단계</span><span class="hint">눌러서 완료 표시</span></button><time>5~10분</time></div>
+            <div class="step-body">
+              <h3>한 줄 붙여넣고 Enter</h3>
+              <div class="cmd only-win"><span class="pr">PS&gt;</span><code>irm https://ai-skillpack.vercel.app/codex.ps1 | iex</code><button class="copy" type="button">복사</button></div>
+              <p class="only-win muted small">앞에 <code>PS</code>가 보이는 PowerShell용입니다. 명령 프롬프트(<code>C:\&gt;</code>)나 Git Bash 등 어느 창이든 되는 줄은 아래입니다.</p>
+              <div class="cmd only-win"><span class="pr">&gt;</span><code>powershell -NoProfile -Command "irm https://ai-skillpack.vercel.app/codex.ps1 | iex"</code><button class="copy" type="button">복사</button></div>
+              <div class="cmd only-mac"><span class="pr">%</span><code>curl -fsSL https://ai-skillpack.vercel.app/codex.sh | sh</code><button class="copy" type="button">복사</button></div>
+              <p>붙여넣고 Enter를 누르면 아래 순서로 알아서 설치합니다.</p>
+              <ul>
+                <li>Codex CLI(없을 때만, OpenAI 공식 설치 프로그램)</li>
+                <li>Node.js·uv·Git: 한글 문서·파일 변환·브라우저 자동화 도구와 추천 도구 내려받기에 쓰는 준비물(없을 때만)</li>
+                <li>AI 스킬팩 5종과 teacher 추천 묶음(한글 HWPX 도구, 발표 자료 엔진, 문서 변환, 브라우저 자동화, 웹 수집, 하네스 팩토리)</li>
+              </ul>
+              <p class="note only-win">Git을 설치할 때 <b>"이 앱이 디바이스를 변경할 수 있도록 허용하시겠어요?"</b> 창이 뜨면 <b>예</b>를 누르세요. 거절하면 Git이 필요한 일부 추천 도구(한글 편집 엔진, 하네스 팩토리 등)만 건너뛰고, 나중에 같은 줄을 다시 실행하면 채워집니다.</p>
+              <p class="note only-mac">Git이 없는 맥이면 <b>"명령어 개발자 도구를 설치하겠습니까?"</b> 창이 뜹니다. <b>설치</b>를 누르고, 설치가 끝나면 같은 줄을 한 번 더 실행하세요. 그사이 Git이 필요 없는 항목은 먼저 설치됩니다.</p>
+              <p><b>AI 스킬팩 설치 완료</b>가 보이면 끝입니다.</p>
+              <details class="stuck"><summary>빨간 줄이 있거나 중간에 멈췄어요</summary><div class="in">
+                <p>같은 줄을 한 번 더 실행하세요. 이미 설치된 것은 건너뛰고 빠진 것만 채웁니다.</p>
+                <p>학교 인터넷에서 막히면 휴대폰 핫스팟으로 연결해 다시 실행해 보세요.</p>
+              </div></details>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">4단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 3분</time></div>
+            <div class="step-body">
+              <h3>새 창에서 Codex 시작하고 로그인</h3>
+              <p><b>지금 창을 닫고 새 <span class="only-win">PowerShell</span><span class="only-mac">터미널</span> 창</b>을 연 뒤 작업 폴더에서 Codex를 실행합니다.</p>
+              <div class="cmd only-win"><span class="pr">PS&gt;</span><code>mkdir -Force ~\AI스킬팩작업 &gt; $null; cd ~\AI스킬팩작업; codex</code><button class="copy" type="button">복사</button></div>
+              <div class="cmd only-mac"><span class="pr">%</span><code>mkdir -p ~/AI스킬팩작업 &amp;&amp; cd ~/AI스킬팩작업 &amp;&amp; codex</code><button class="copy" type="button">복사</button></div>
+              <ul>
+                <li><b>Sign in with ChatGPT</b>를 고르고 브라우저에서 로그인합니다.</li>
+                <li>폴더를 믿을지 물으면 <b>예</b>를 고릅니다.</li>
+              </ul>
+              <p class="muted small">Codex 앱(데스크톱)도 쓴다면 이 설치를 마친 뒤 앱을 다시 열고 플러그인 목록에 AI 스킬팩이 보이는지 확인하세요.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">5단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 5분</time></div>
+            <div class="step-body">
+              <h3>개인정보 가드 켜고 설정 마법사</h3>
+              <p>Codex는 플러그인의 자동 점검(훅)을 처음에 믿지 않습니다. 대화창에 <code>/hooks</code>를 입력하고 <b>AI 스킬팩 가드</b>를 확인한 뒤 <b>신뢰(trust)</b>를 고르세요. AI 스킬팩을 업데이트한 뒤에는 한 번 더 신뢰해야 합니다.</p>
+              <p>그다음 아래처럼 입력하면 10가지 질문으로 내 맞춤 지침(<code>AGENTS.md</code>)을 만들어 줍니다.</p>
+              <div class="prompt-chips"><button class="say" type="button" data-copy="/hooks">/hooks</button><button class="say" type="button" data-copy="설정 시작해줘">"설정 시작해줘"</button></div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="period"><button class="mark" type="button" aria-pressed="false"><span class="pnum">6단계</span><span class="hint">눌러서 완료 표시</span></button><time>약 3분</time></div>
+            <div class="step-body">
+              <h3>연결하고 점검하기</h3>
+              <ul>
+                <li><b>노션·패들렛·캔바</b>: 새 터미널에서 아래 명령을 실행하고 브라우저에서 로그인합니다(<code>padlet</code>, <code>canva</code>도 같은 방법).</li>
+              </ul>
+              <div class="cmd"><span class="pr only-win">PS&gt;</span><span class="pr only-mac">%</span><code>codex mcp login notion</code><button class="copy" type="button">복사</button></div>
+              <ul>
+                <li><b>점검</b>: "AI 스킬팩 점검해줘"</li>
+                <li><b>가드 시험</b>: "가드 시험: 연락처 010-0000-0000" → 경고가 뜨면 정상입니다.</li>
+              </ul>
+              <div class="prompt-chips">
+                <button class="say" type="button" data-copy="AI 스킬팩 점검해줘">"AI 스킬팩 점검해줘"</button>
+                <button class="say" type="button" data-copy="현장체험학습 가정통신문 초안 써줘">"현장체험학습 가정통신문 초안 써줘"</button>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 설치되는 것 -->
+  <section id="contents" class="wrap" aria-labelledby="contents-title">
+    <div class="sec-head">
+      <p class="tag">구성</p>
+      <h2 id="contents-title">무엇이 설치되나요</h2>
+      <p>AI 스킬팩 플러그인 5종에 스킬 22가지가 들어 있습니다. 회색 문장을 누르면 예시 요청이 복사됩니다. 대화창에 붙여넣고 내용만 바꿔 쓰세요.</p>
+    </div>
+    <div class="packs">
+<div class="pack-stack"><article class="pack sheet"><header><h3>AI 스킬팩 시작편</h3><code>aiskill-start</code></header><p>교사 맞춤 지침(CLAUDE.md·AGENTS.md)을 만드는 설정 마법사, 학생 개인정보 가드, 설치 점검. AI 스킬팩을 쓰려면 가장 먼저 설치합니다.</p><ul class="sk"><li><span class="nm">내 맞춤 지침 만들기</span><button class="say" type="button" data-copy="설정 시작해줘">“설정 시작해줘”</button></li><li><span class="nm">학생 개인정보 가드</span><button class="say" type="button" data-copy="이 파일에 개인정보 있는지 점검해줘">“이 파일에 개인정보 있는지 점검해줘”</button></li><li><span class="nm">설치 점검</span><button class="say" type="button" data-copy="AI 스킬팩 점검해줘">“AI 스킬팩 점검해줘”</button></li></ul></article><article class="pack sheet"><header><h3>AI 스킬팩 커넥터편</h3><code>aiskill-connect</code></header><p>노션·패들렛·캔바 원격 MCP 커넥터를 등록하고 하네스별 로그인 방법을 안내합니다.</p><ul class="sk"><li><span class="nm">노션·패들렛·캔바 연결</span><button class="say" type="button" data-copy="노션 연결해줘">“노션 연결해줘”</button></li></ul></article></div><article class="pack sheet"><header><h3>AI 스킬팩 수업자료편</h3><code>aiskill-class</code></header><p>학습지(수준별), 지도안, 교과서 기반 수업 슬라이드, 슬라이드 안에서 HTML이 실행되는 살아있는 PPT(퀴즈·조작·타이머), 수업 설명·소개 영상(초안), 페이퍼크래프트 전개도, 컬러링 도안, 루브릭을 초안으로 만듭니다.</p><ul class="sk"><li><span class="nm">수준별 학습지</span><button class="say" type="button" data-copy="4학년 분수 덧셈 학습지를 수준별로 3장 만들어줘">“4학년 분수 덧셈 학습지를 수준별로 3장 만들어줘”</button></li><li><span class="nm">수업 지도안</span><button class="say" type="button" data-copy="5학년 사회 &#x27;조선의 건국&#x27; 40분 지도안 써줘">“5학년 사회 &#x27;조선의 건국&#x27; 40분 지도안 써줘”</button></li><li><span class="nm">수업 슬라이드</span><button class="say" type="button" data-copy="이 지도안으로 수업 슬라이드 만들어줘">“이 지도안으로 수업 슬라이드 만들어줘”</button></li><li><span class="nm">살아있는 PPT</span><button class="say" type="button" data-copy="분수 수업을 눌러 보는 살아있는 PPT로 만들어줘">“분수 수업을 눌러 보는 살아있는 PPT로 만들어줘”</button></li><li><span class="nm">수업 영상</span><button class="say" type="button" data-copy="분수의 덧셈을 설명하는 1분 영상 만들어줘">“분수의 덧셈을 설명하는 1분 영상 만들어줘”</button></li><li><span class="nm">페이퍼크래프트 도안</span><button class="say" type="button" data-copy="태양계 행성 페이퍼크래프트 도안 만들어줘">“태양계 행성 페이퍼크래프트 도안 만들어줘”</button></li><li><span class="nm">컬러링 도안</span><button class="say" type="button" data-copy="가을 주제 컬러링 도안 만들어줘">“가을 주제 컬러링 도안 만들어줘”</button></li><li><span class="nm">평가 루브릭</span><button class="say" type="button" data-copy="모둠 발표 평가 루브릭을 3단계로 만들어줘">“모둠 발표 평가 루브릭을 3단계로 만들어줘”</button></li></ul></article><article class="pack sheet"><header><h3>AI 스킬팩 학교업무편</h3><code>aiskill-school</code></header><p>공문 처리 하네스(할 일·교직원 안내·초안·검토), 가정통신문, 물품 품의 산출내역, 학부모 설문 분석, 한글(HWPX) 문서 안내.</p><ul class="sk"><li><span class="nm">공문 처리 하네스</span><button class="say" type="button" data-copy="받은 공문 정리하고 할 일 뽑아줘">“받은 공문 정리하고 할 일 뽑아줘”</button></li><li><span class="nm">가정통신문</span><button class="say" type="button" data-copy="현장체험학습 가정통신문 초안 써줘">“현장체험학습 가정통신문 초안 써줘”</button></li><li><span class="nm">품의 산출내역</span><button class="say" type="button" data-copy="과학실 물품 품의 산출내역 만들어줘">“과학실 물품 품의 산출내역 만들어줘”</button></li><li><span class="nm">학부모 설문 분석</span><button class="say" type="button" data-copy="학부모 설문 결과 분석해줘">“학부모 설문 결과 분석해줘”</button></li><li><span class="nm">한글 문서·기안문</span><button class="say" type="button" data-copy="내부 기안문 본문 써줘">“내부 기안문 본문 써줘”</button></li></ul></article><article class="pack sheet"><header><h3>AI 스킬팩 하네스빌더편</h3><code>aiskill-builder</code></header><p>반복 업무를 스킬로 만들고(skill-maker), 실수를 규칙으로 고치고(harness-fix), 시험하고(eval-run), 동료와 나누고(share-skill), 하네스 예시 100종에서 골라 가져오는(harness-gallery) 하네스 엔지니어링 도구.</p><ul class="sk"><li><span class="nm">나만의 스킬 만들기</span><button class="say" type="button" data-copy="매주 쓰는 주간학습안내를 스킬로 만들어줘">“매주 쓰는 주간학습안내를 스킬로 만들어줘”</button></li><li><span class="nm">실수를 규칙으로</span><button class="say" type="button" data-copy="방금 틀린 부분을 규칙으로 남겨줘">“방금 틀린 부분을 규칙으로 남겨줘”</button></li><li><span class="nm">스킬 시험</span><button class="say" type="button" data-copy="내 스킬 시험해줘">“내 스킬 시험해줘”</button></li><li><span class="nm">동료와 나누기</span><button class="say" type="button" data-copy="이 스킬을 동료에게 나눌 수 있게 묶어줘">“이 스킬을 동료에게 나눌 수 있게 묶어줘”</button></li><li><span class="nm">하네스 예시 100종</span><button class="say" type="button" data-copy="하네스 예시 중에 학교에 맞는 걸 골라줘">“하네스 예시 중에 학교에 맞는 걸 골라줘”</button></li></ul></article>
+    </div>
+
+    <div class="cat">
+      <h3>추천 도구</h3>
+      <p>AI 스킬팩은 아래 도구를 복사하지 않고 각 원 저장소에서 바로 설치합니다. 기본은 <b>teacher</b> 묶음이고, <a href="#bundles">묶음 고르기</a>에서 creator·dev 묶음을 더할 수 있습니다. 업데이트와 라이선스는 원 저장소를 따릅니다.</p>
+<div class="prof"><h4><code>teacher</code> 기본. 한글·문서·업무 자동화(RPA)·웹 수집·하네스 <span class="muted small">12개</span></h4></div><div class="table-wrap"><table><thead><tr><th scope="col">저장소</th><th scope="col">하는 일</th><th scope="col">Claude Code</th><th scope="col">Codex</th></tr></thead><tbody><tr><td class="repo"><a href="https://github.com/airmang/hwpx-plugins" rel="noopener">airmang/hwpx-plugins</a></td><td>한글(HWPX) 편집 엔진</td><td><span class="kind">플러그인</span></td><td><span class="kind">플러그인</span></td></tr><tr><td class="repo"><a href="https://github.com/chrisryugj/kordoc" rel="noopener">chrisryugj/kordoc</a></td><td>HWP·HWPX·PDF·DOCX·XLSX 읽기·비교·공문 프리셋 생성(MCP 17개 도구)<span class="need">필요: Node.js</span></td><td><span class="kind">플러그인 + MCP</span></td><td><span class="kind">MCP</span></td></tr><tr><td class="repo"><a href="https://github.com/ZZombie04/hwpx_new" rel="noopener">ZZombie04/hwpx_new</a></td><td>한글 양식 기반 보고서·계획서 생성(MCP)<span class="need">필요: uv(또는 pipx)·Python 3.9+</span></td><td><span class="kind">MCP</span></td><td><span class="kind">MCP</span></td></tr><tr><td class="repo"><a href="https://github.com/microsoft/markitdown" rel="noopener">microsoft/markitdown</a></td><td>PDF·PPT·워드·엑셀 → 텍스트 변환(MCP)<span class="need">필요: uv</span></td><td><span class="kind">MCP</span></td><td><span class="kind">MCP</span></td></tr><tr><td class="repo"><a href="https://github.com/ZZombie04/pptx_maker" rel="noopener">ZZombie04/pptx_maker</a></td><td>한국어 발표 자료(PPTX) 엔진 — 초등·중등 수업, 교사 연수, 학부모 설명회 덱 생성·자동 점검(MCP 16개 도구)<span class="need">필요: uv·Python 3.9+</span></td><td><span class="kind">MCP</span></td><td><span class="kind">MCP</span></td></tr><tr><td class="repo"><a href="https://github.com/microsoft/playwright" rel="noopener">microsoft/playwright</a></td><td>브라우저 자동화(RPA) — 웹 양식 입력·자료 수집(MCP)<span class="need">필요: Node.js</span></td><td><span class="kind">MCP</span></td><td><span class="kind">MCP</span></td></tr><tr><td class="repo"><a href="https://github.com/firecrawl/firecrawl-mcp-server" rel="noopener">firecrawl/firecrawl-mcp-server</a></td><td>웹사이트 내용 통째로 수집·검색·읽기(MCP, 키 없이 쓰는 무료 구간)</td><td><span class="kind">MCP</span></td><td><span class="kind">MCP</span></td></tr><tr><td class="repo"><a href="https://github.com/perplexityai/modelcontextprotocol" rel="noopener">perplexityai/modelcontextprotocol</a></td><td>최신 뉴스·문서를 찾아보고 답변(MCP) — 유료 API 키가 있을 때만 연결<span class="need">필요: Node.js, Perplexity API 키(유료)</span></td><td><span class="kind">MCP</span></td><td><span class="kind">MCP</span></td></tr><tr><td class="repo"><a href="https://code.claude.com/docs/en/chrome" rel="noopener">Claude in Chrome</a></td><td>크롬 연결 — 지금 열어 둔 탭 읽기·클릭(Claude in Chrome 확장)<span class="need">필요: 크롬 확장 설치, Claude 유료 요금제</span></td><td><span class="kind">직접 설치 안내</span></td><td><span class="kind none">—</span></td></tr><tr><td class="repo"><a href="https://github.com/revfactory/harness" rel="noopener">revfactory/harness</a></td><td>한 문장으로 에이전트 팀·스킬 만들기(하네스 팩토리)<span class="need">필요: Codex: Node.js</span></td><td><span class="kind">플러그인</span></td><td><span class="kind">스킬</span></td></tr><tr><td class="repo"><a href="https://github.com/revfactory/harness-100" rel="noopener">revfactory/harness-100</a></td><td>하네스 예시 100종(한국어) — AI 스킬팩 harness-gallery 스킬로 필요한 것만 가져오기<span class="need">필요: git</span></td><td><span class="kind">골라 가져오기</span></td><td><span class="kind">골라 가져오기</span></td></tr><tr><td class="repo"><a href="https://github.com/leeandev/stop-slop-ko" rel="noopener">leeandev/stop-slop-ko</a></td><td>한국어 보고서·공문·메일의 &quot;AI 티&quot;(줄표, 가운뎃점 나열, 번역투) 걷어내기, docx·pptx·xlsx 검사기<span class="need">필요: Python(검사기·자동 안내)</span></td><td><span class="kind">플러그인</span></td><td><span class="kind">플러그인</span></td></tr></tbody></table></div>
+<details class="prof-more"><summary class="prof"><h4><code>creator</code> 웹·디자인·영상(모션그래픽)·인스타그램·유튜브 자료 만들기 <span class="muted small">12개</span></h4></summary><div class="table-wrap"><table><thead><tr><th scope="col">저장소</th><th scope="col">하는 일</th><th scope="col">Claude Code</th><th scope="col">Codex</th></tr></thead><tbody><tr><td class="repo"><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" rel="noopener">nextlevelbuilder/ui-ux-pro-max-skill</a></td><td>UI·UX 디자인 지식(웹페이지·에듀테크 화면)<span class="need">필요: Codex: Node.js</span></td><td><span class="kind">플러그인</span></td><td><span class="kind">스킬</span></td></tr><tr><td class="repo"><a href="https://github.com/Leonxlnx/taste-skill" rel="noopener">Leonxlnx/taste-skill</a></td><td>세련된 프런트엔드 디자인 감각<span class="need">필요: Codex: Node.js</span></td><td><span class="kind">플러그인</span></td><td><span class="kind">스킬</span></td></tr><tr><td class="repo"><a href="https://github.com/pbakaus/impeccable" rel="noopener">pbakaus/impeccable</a></td><td>디자인 다듬기·점검(/impeccable polish·audit)<span class="need">필요: Codex: Node.js</span></td><td><span class="kind">플러그인</span></td><td><span class="kind">스킬</span></td></tr><tr><td class="repo"><a href="https://github.com/bradautomates/claude-video" rel="noopener">bradautomates/claude-video</a></td><td>영상 보고 요약(유튜브·파일 → 장면·자막)<span class="need">필요: Python 3.10+, ffmpeg, yt-dlp(실행 시)</span></td><td><span class="kind">플러그인</span></td><td><span class="kind">플러그인</span></td></tr><tr><td class="repo"><a href="https://github.com/aldegad/sprite-gen" rel="noopener">aldegad/sprite-gen</a></td><td>게임·애니메이션용 스프라이트 이미지 만들기<span class="need">필요: Node.js(설치), Python(실행)</span></td><td><span class="kind">스킬</span></td><td><span class="kind">스킬</span></td></tr><tr><td class="repo"><a href="https://github.com/Jakeschincariol/instagram-agent-skill" rel="noopener">Jakeschincariol/instagram-agent-skill</a></td><td>인스타그램 스킬 13종 — 아이디어 한 줄로 훅·릴스 대본·화면 자막·캡션(올리기는 직접)<span class="need">필요: Python 3(점검 도구)</span></td><td><span class="kind">플러그인</span></td><td><span class="kind">플러그인</span></td></tr><tr><td class="repo"><a href="https://github.com/Jakeschincariol/youtube-agent-skill" rel="noopener">Jakeschincariol/youtube-agent-skill</a></td><td>유튜브 스킬 11종 — 아이디어 한 줄로 대본(훅 점수 포함)·제목과 썸네일 점검·편집 목록·쇼츠·채널 점검(올리기는 직접)<span class="need">필요: Python 3(점검 도구)</span></td><td><span class="kind">플러그인</span></td><td><span class="kind">플러그인</span></td></tr><tr><td class="repo"><a href="https://github.com/glifxyz/glif-mcp-server" rel="noopener">glifxyz/glif-mcp-server</a></td><td>이미지·영상·음성 AI 수백 개 연결(Glif)<span class="need">필요: Glif 계정 로그인(크레딧)</span></td><td><span class="kind">플러그인 + MCP</span></td><td><span class="kind">플러그인</span></td></tr><tr><td class="repo"><a href="https://github.com/Leonxlnx/cinetic" rel="noopener">Leonxlnx/cinetic</a></td><td>문장 한두 줄로 소개·출시 영상(소리 포함) 제작 스킬<span class="need">필요: bash, Node 22+, ffmpeg 6+, Python 3.11+, Chromium</span></td><td><span class="kind">스킬</span></td><td><span class="kind">스킬</span></td></tr><tr><td class="repo"><a href="https://prompt-motion.com" rel="noopener">Prompt Motion</a></td><td>클로드로 만든 모션 영상 234개와 프롬프트 원문 모음(로그인 없음, 2026-10-14 기준) — 영상·프롬프트는 각 원작자 것</td><td><span class="kind">참고 사이트</span></td><td><span class="kind">참고 사이트</span></td></tr><tr><td class="repo"><a href="https://github.com/ManimCommunity/manim" rel="noopener">ManimCommunity/manim</a></td><td>수학·과학 개념 설명 애니메이션(수업 영상 스킬이 필요할 때 파이썬 환경에 설치)<span class="need">필요: Python, ffmpeg, Linux는 cairo·pango</span></td><td><span class="kind">필요할 때 설치</span></td><td><span class="kind">필요할 때 설치</span></td></tr><tr><td class="repo"><a href="https://github.com/rany2/edge-tts" rel="noopener">rany2/edge-tts</a></td><td>한국어 음성 합성(대본을 인터넷 음성 서비스로 보냄 — 학생 정보 금지)<span class="need">필요: Python, 인터넷</span></td><td><span class="kind">필요할 때 설치</span></td><td><span class="kind">필요할 때 설치</span></td></tr></tbody></table></div></details>
+<details class="prof-more"><summary class="prof"><h4><code>dev</code> 고급·개발자용. 큰 모음은 마켓플레이스만 등록 <span class="muted small">10개</span></h4></summary><div class="table-wrap"><table><thead><tr><th scope="col">저장소</th><th scope="col">하는 일</th><th scope="col">Claude Code</th><th scope="col">Codex</th></tr></thead><tbody><tr><td class="repo"><a href="https://github.com/obra/superpowers-marketplace" rel="noopener">obra/superpowers-marketplace</a></td><td>계획→구현→검증 개발 습관 스킬 모음<span class="need">필요: Codex: Node.js</span></td><td><span class="kind">플러그인</span></td><td><span class="kind">스킬</span></td></tr><tr><td class="repo"><a href="https://github.com/multica-ai/andrej-karpathy-skills" rel="noopener">multica-ai/andrej-karpathy-skills</a></td><td>카파시식 코딩 지침<span class="need">필요: Codex: Node.js</span></td><td><span class="kind">플러그인</span></td><td><span class="kind">스킬</span></td></tr><tr><td class="repo"><a href="https://github.com/JuliusBrussee/caveman" rel="noopener">JuliusBrussee/caveman</a></td><td>응답 압축으로 토큰 절약<span class="need">필요: Codex: Node.js</span></td><td><span class="kind">플러그인</span></td><td><span class="kind">스킬</span></td></tr><tr><td class="repo"><a href="https://github.com/openai/codex-plugin-cc" rel="noopener">openai/codex-plugin-cc</a></td><td>Claude Code에서 Codex에게 검토·작업 맡기기<span class="need">필요: Codex 설치·로그인</span></td><td><span class="kind">플러그인</span> (Codex가 있을 때)</td><td><span class="kind none">—</span></td></tr><tr><td class="repo"><a href="https://github.com/Panniantong/Agent-Reach" rel="noopener">Panniantong/Agent-Reach</a></td><td>에이전트가 웹·SNS를 읽게 하는 도구(설치는 에이전트가 안내)<span class="need">필요: Node.js, 이후 Python</span></td><td><span class="kind">스킬</span></td><td><span class="kind">스킬</span></td></tr><tr><td class="repo"><a href="https://github.com/Google-Antigravity/antigravity-sdk-python" rel="noopener">Google-Antigravity/antigravity-sdk-python</a></td><td>Google Antigravity SDK(파이썬)로 에이전트 만드는 법을 알려 주는 스킬 — SDK 설치(pip)와 Gemini API 키는 따로 필요(알파 버전)<span class="need">필요: Node.js(설치), Python 3.10+·Gemini API 키(SDK를 쓸 때)</span></td><td><span class="kind">스킬</span></td><td><span class="kind">스킬</span></td></tr><tr><td class="repo"><a href="https://github.com/affaan-m/ECC" rel="noopener">affaan-m/ECC</a></td><td>Everything Claude Code — 스킬 1,000여 개(마켓플레이스만 등록, 골라 설치)</td><td><span class="kind">목록만 등록</span></td><td><span class="kind">목록만 등록</span></td></tr><tr><td class="repo"><a href="https://github.com/wshobson/agents" rel="noopener">wshobson/agents</a></td><td>개발 워크플로 플러그인 90여 종(마켓플레이스만 등록)</td><td><span class="kind">목록만 등록</span></td><td><span class="kind">목록만 등록</span></td></tr><tr><td class="repo"><a href="https://github.com/google/skills" rel="noopener">google/skills</a></td><td>Google Cloud 스킬 17종(마켓플레이스만 등록)</td><td><span class="kind">목록만 등록</span></td><td><span class="kind">목록만 등록</span></td></tr><tr><td class="repo"><a href="https://github.com/thedotmack/claude-mem" rel="noopener">thedotmack/claude-mem</a></td><td>세션 기억 플러그인(백그라운드 작업자 실행 — 마켓플레이스만 등록)<span class="need">필요: Node.js 20+</span></td><td><span class="kind">목록만 등록</span></td><td><span class="kind">목록만 등록</span></td></tr></tbody></table></div></details>
+<p class="muted small" style="margin-top:14px">함께 보면 좋은 곳: <a href="https://github.com/hesreallyhim/awesome-claude-code" rel="noopener">hesreallyhim/awesome-claude-code</a> · <a href="https://github.com/zhuyansen/awesome-claude-video-skills" rel="noopener">zhuyansen/awesome-claude-video-skills</a> (추천 목록, 링크로만 안내)</p>
+    </div>
+  </section>
+
+  <!-- 묶음 고르기 -->
+  <section id="bundles" class="wrap" aria-labelledby="bundles-title">
+    <div class="sec-head">
+      <p class="tag">한 곳에 다 모았습니다</p>
+      <h2 id="bundles-title">묶음 고르기</h2>
+      <p>AI 스킬팩 하나에 모든 도구가 들어 있습니다. 처음에는 기본인 <b>teacher</b>만으로 충분하고, 필요한 묶음만 더하세요. 아래에서 고르면 <a href="#builder">설치 문장 만들기</a>의 문장이 바뀝니다.</p>
+    </div>
+    <div class="bundles">
+      <article class="bundle sheet" data-bundle="teacher">
+        <header><h3>teacher</h3><span class="badge">기본 · 모든 선생님</span></header>
+        <p class="sum">교사 업무에 바로 쓰는 도구</p>
+        <ul>
+          <li>한글(HWPX) 편집, 공문·PDF·워드·엑셀 읽기와 변환</li>
+          <li>발표 자료(PPTX) 엔진 — 수업 슬라이드·연수 자료</li>
+          <li>브라우저 자동화, 웹사이트 내용 수집, 최신 검색</li>
+          <li>하네스 팩토리와 예시 100종 가져오기</li>
+        </ul>
+        <p class="meta"><b>12</b>개 도구 · 5~10분<br>Windows · macOS · Linux</p>
+        <button class="btn btn-ghost bpick" type="button" data-pick-bundle="teacher" aria-pressed="true">설치 문장에 넣음</button>
+      </article>
+      <article class="bundle sheet" data-bundle="creator">
+        <header><h3>creator</h3><span class="badge">더하기</span></header>
+        <p class="sum">웹·디자인·영상·인스타·유튜브 자료 만들기</p>
+        <ul>
+          <li>웹페이지·에듀테크 화면 디자인 스킬 3종</li>
+          <li>인스타그램 스킬 13종(훅·릴스 대본·자막·캡션)</li>
+          <li>유튜브 스킬 11종(대본·제목·썸네일 점검·편집 목록·쇼츠)</li>
+          <li>영상 요약, 이미지·영상 AI(Glif), 소개·출시 영상(Cinetic)</li>
+          <li>모션 영상 사례 사이트 안내</li>
+        </ul>
+        <p class="meta"><b>12</b>개 도구 · 몇 분 더<br>Cinetic은 macOS · Linux · WSL2</p>
+        <button class="btn btn-ghost bpick" type="button" data-pick-bundle="creator" aria-pressed="false">설치 문장에 넣기</button>
+      </article>
+      <article class="bundle sheet" data-bundle="dev">
+        <header><h3>dev</h3><span class="badge">고급</span></header>
+        <p class="sum">개발자용</p>
+        <ul>
+          <li>계획→구현→검증 개발 습관, 코딩 지침 스킬</li>
+          <li>Claude Code에서 Codex에게 검토 맡기기</li>
+          <li>Google Antigravity SDK로 에이전트 만드는 스킬(SDK 설치와 API 키는 따로)</li>
+          <li>큰 모음(스킬 1,000여 개, 개발 워크플로 90여 종, Google Cloud 스킬)은 목록만 등록하고 골라 설치</li>
+        </ul>
+        <p class="meta"><b>10</b>개 도구 · 몇 분 더<br>Windows · macOS · Linux</p>
+        <button class="btn btn-ghost bpick" type="button" data-pick-bundle="dev" aria-pressed="false">설치 문장에 넣기</button>
+      </article>
+    </div>
+    <ul class="bundles-notes">
+      <li>묶음에 든 도구는 <a href="#contents">설치되는 것</a>의 표에서 하나씩 볼 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <!-- 설치 문장 만들기 -->
+  <section id="builder" class="wrap" aria-labelledby="builder-title">
+    <div class="sec-head">
+      <p class="tag">골라서 설치</p>
+      <h2 id="builder-title">설치 문장 직접 만들기</h2>
+      <p>묶음을 더하거나 한쪽에만 설치하고 싶을 때 씁니다. 고르는 대로 <b>① 채팅창에 붙여넣을 문장</b>과 <b>② 터미널 명령</b>이 바뀝니다. 앱을 쓴다면 ①을 복사해 Claude 앱의 Code 탭이나 ChatGPT 앱의 Codex 입력창에 붙여넣으세요.</p>
+    </div>
+    <div class="builder sheet">
+      <form class="b-form" id="b-form">
+        <fieldset><legend>어디에 설치할까요</legend>
+          <label class="opt"><input type="radio" name="b-host" id="b-host-claude" value="claude" checked> Claude <span class="muted small">(Claude 앱 · Claude Code)</span></label>
+          <label class="opt"><input type="radio" name="b-host" id="b-host-codex" value="codex"> ChatGPT Codex <span class="muted small">(ChatGPT 앱 · Codex)</span></label>
+          <label class="opt"><input type="radio" name="b-host" id="b-host-both" value="both"> 컴퓨터에 있는 것 모두</label>
+        </fieldset>
+        <fieldset><legend>컴퓨터</legend>
+          <label class="opt"><input type="radio" name="b-os" id="b-os-win" value="win" checked> Windows</label>
+          <label class="opt"><input type="radio" name="b-os" id="b-os-mac" value="mac"> macOS · Linux</label>
+        </fieldset>
+        <fieldset><legend>묶음 <a class="small" href="#bundles">무엇이 들었나요?</a></legend>
+          <label class="opt"><input type="checkbox" id="b-p-teacher" value="teacher" checked> <span><b>teacher</b> 한글·문서·업무 자동화·웹 수집·하네스</span></label>
+          <label class="opt"><input type="checkbox" id="b-p-creator" value="creator"> <span><b>creator</b> 웹·디자인·영상·인스타·유튜브 자료</span></label>
+          <label class="opt"><input type="checkbox" id="b-p-dev" value="dev"> <span><b>dev</b> 개발자용(큰 모음은 목록만 등록)</span></label>
+        </fieldset>
+        <fieldset><legend>옵션</legend>
+          <label class="opt"><input type="checkbox" id="b-install" checked> <span>설치에 쓰는 Claude Code·Codex 명령이 없으면 함께 설치 <span class="muted small">(앱만 쓴다면 켜 두세요)</span></span></label>
+          <label class="opt"><input type="checkbox" id="b-tools" checked> <span>Node.js·uv·Git이 없으면 함께 설치</span></label>
+          <label class="opt"><input type="checkbox" id="b-nohwpx"> <span>한글(HWPX) 플러그인 빼기</span></label>
+        </fieldset>
+      </form>
+      <div class="b-out"><div class="b-out-in">
+        <h3>① 채팅창에 붙여넣을 문장 <small>앱 · 기본</small></h3>
+        <div class="cmd"><span class="pr">채팅</span><code id="b-chat"></code><button class="copy" type="button">복사</button></div>
+        <h3>② 터미널에서 직접 실행할 명령 <small>다른 방법</small></h3>
+        <div class="cmd"><span class="pr" id="b-pr">PS&gt;</span><code id="b-cmd"></code><button class="copy" type="button">복사</button></div>
+        <ul id="b-notes"></ul>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 환경별 차이 -->
+  <section id="env" class="wrap" aria-labelledby="env-title">
+    <div class="sec-head">
+      <p class="tag">어디서 쓰나요</p>
+      <h2 id="env-title">환경별로 되는 것</h2>
+      <p>같은 AI 스킬팩이라도 쓰는 곳에 따라 작동하는 기능이 조금 다릅니다.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="env">
+        <thead><tr><th scope="col">기능</th><th scope="col">Claude Chat(웹·앱)</th><th scope="col">Cowork</th><th scope="col">Claude Code(앱 Code 탭·터미널)</th><th scope="col">Codex(ChatGPT 앱·터미널)</th></tr></thead>
+        <tbody>
+          <tr><td>AI 스킬팩 스킬 22종</td><td class="yes">○</td><td class="yes">○</td><td class="yes">○</td><td class="yes">○</td></tr>
+          <tr><td>개인정보 자동 점검(훅)</td><td class="no">× 지침으로 대신</td><td class="yes">○</td><td class="yes">○</td><td><span class="yes">○</span> <span class="small muted">훅 신뢰 후</span></td></tr>
+          <tr><td>공문 처리 서브에이전트</td><td class="no">× 순서대로 처리</td><td class="yes">○</td><td class="yes">○</td><td class="no">× 순서대로 처리</td></tr>
+          <tr><td>노션·패들렛·캔바</td><td>커넥터 연결 후</td><td>커넥터 연결 후</td><td>입력창 옆 <b>+</b> → Connectors · <code>/mcp</code> 로그인 후</td><td><code>codex mcp login</code> 후</td></tr>
+          <tr><td>추천 MCP(한글·발표 자료·문서 변환·브라우저 자동화)</td><td class="no">×</td><td>컴퓨터에서 실행할 때</td><td class="yes">○</td><td class="yes">○</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px">일반 대화(<b>Chat</b>)나 웹 claude.ai의 Claude는 내 컴퓨터에 프로그램을 설치할 수 없습니다. AI 스킬팩 5종 스킬만 넣으려면 <a href="#install" data-set-route="menu">앱 메뉴만 쓰는 방법</a>을 따르세요. 추천 도구(한글·발표 자료·문서 변환·브라우저 자동화 같은 MCP)까지 넣으려면 Claude 앱의 <b>Code 탭</b>이나 ChatGPT 앱의 <b>Codex</b>를 쓰세요.</p>
+  </section>
+
+  <!-- 약속 -->
+  <section id="principles" class="wrap" aria-labelledby="principles-title">
+    <div class="sec-head">
+      <p class="tag">AI 스킬팩 약속</p>
+      <h2 id="principles-title">이렇게 씁니다</h2>
+    </div>
+    <ol class="promise">
+      <li><b>모든 결과물은 초안입니다</b><span>발송·제출·결재는 선생님이 합니다.</span></li>
+      <li><b>학생 실명·연락처는 넣지 않습니다</b><span>넣으려 하면 AI 스킬팩이 먼저 알려 드립니다.</span></li>
+      <li><b>생활기록부 문구는 만들지 않습니다</b><span>서술형 기재는 2026 기재요령에 따라 선생님이 씁니다.</span></li>
+      <li><b>교사용 도구입니다</b><span>학생이 직접 쓰는 도구가 아닙니다.</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <span>AI 스킬팩 v0.9.0 · 2026. 11. 30.</span>
+      <a href="https://github.com/jnsssoll/ai-skillpack" rel="noopener">GitHub jnsssoll/ai-skillpack</a>
+    </div>
+    <p>추천 도구는 각 저장소 작성자의 것이며 업데이트와 라이선스는 원 저장소를 따릅니다.</p>
+    <details>
+      <summary>출처·라이선스</summary>
+      <div class="log">
+        <p>원저작물: nalssam's 분필팩 · © 2026 날쌤(nalssam) · 몽당분필 (사단법인 디지털미디어교육콘텐츠 교사연구협회). 이름·로고·주소·문구를 바꾸고 일부 기능을 삭제함.</p>
+        <p>코드 <a href="/LICENSE.txt">MIT</a> · 문서 <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" rel="noopener">CC BY 4.0</a> · <a href="/NOTICE.txt">고지</a> · <a href="https://github.com/nalssam/bunpil_pack" rel="noopener">원본 저장소</a></p>
+      </div>
+    </details>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var DATA = {"version":"0.9.0","plugins":[{"id":"aiskill-start","name":"AI 스킬팩 시작편","short":"설정 마법사와 개인정보 가드","desc":"교사 맞춤 지침(CLAUDE.md·AGENTS.md)을 만드는 설정 마법사, 학생 개인정보 가드, 설치 점검. AI 스킬팩을 쓰려면 가장 먼저 설치합니다.","skills":[{"id":"setup","label":"내 맞춤 지침 만들기","prompt":"설정 시작해줘"},{"id":"privacy-guard","label":"학생 개인정보 가드","prompt":"이 파일에 개인정보 있는지 점검해줘"},{"id":"checkup","label":"설치 점검","prompt":"AI 스킬팩 점검해줘"}]},{"id":"aiskill-class","name":"AI 스킬팩 수업자료편","short":"학습지·지도안·수업·연수·살아있는 PPT·영상·도안","desc":"학습지(수준별), 지도안, 교과서 기반 수업 슬라이드, 슬라이드 안에서 HTML이 실행되는 살아있는 PPT(퀴즈·조작·타이머), 수업 설명·소개 영상(초안), 페이퍼크래프트 전개도, 컬러링 도안, 루브릭을 초안으로 만듭니다.","skills":[{"id":"worksheet","label":"수준별 학습지","prompt":"4학년 분수 덧셈 학습지를 수준별로 3장 만들어줘"},{"id":"lesson-plan","label":"수업 지도안","prompt":"5학년 사회 '조선의 건국' 40분 지도안 써줘"},{"id":"class-slides","label":"수업 슬라이드","prompt":"이 지도안으로 수업 슬라이드 만들어줘"},{"id":"live-pptx","label":"살아있는 PPT","prompt":"분수 수업을 눌러 보는 살아있는 PPT로 만들어줘"},{"id":"class-video","label":"수업 영상","prompt":"분수의 덧셈을 설명하는 1분 영상 만들어줘"},{"id":"papercraft","label":"페이퍼크래프트 도안","prompt":"태양계 행성 페이퍼크래프트 도안 만들어줘"},{"id":"coloring","label":"컬러링 도안","prompt":"가을 주제 컬러링 도안 만들어줘"},{"id":"rubric","label":"평가 루브릭","prompt":"모둠 발표 평가 루브릭을 3단계로 만들어줘"}]},{"id":"aiskill-school","name":"AI 스킬팩 학교업무편","short":"공문·가정통신문·품의·설문","desc":"공문 처리 하네스(할 일·교직원 안내·초안·검토), 가정통신문, 물품 품의 산출내역, 학부모 설문 분석, 한글(HWPX) 문서 안내.","skills":[{"id":"gongmun","label":"공문 처리 하네스","prompt":"받은 공문 정리하고 할 일 뽑아줘"},{"id":"newsletter","label":"가정통신문","prompt":"현장체험학습 가정통신문 초안 써줘"},{"id":"pumui","label":"품의 산출내역","prompt":"과학실 물품 품의 산출내역 만들어줘"},{"id":"parent-survey","label":"학부모 설문 분석","prompt":"학부모 설문 결과 분석해줘"},{"id":"hwpx-doc","label":"한글 문서·기안문","prompt":"내부 기안문 본문 써줘"}]},{"id":"aiskill-builder","name":"AI 스킬팩 하네스빌더편","short":"나만의 스킬 만들고 고치기","desc":"반복 업무를 스킬로 만들고(skill-maker), 실수를 규칙으로 고치고(harness-fix), 시험하고(eval-run), 동료와 나누고(share-skill), 하네스 예시 100종에서 골라 가져오는(harness-gallery) 하네스 엔지니어링 도구.","skills":[{"id":"skill-maker","label":"나만의 스킬 만들기","prompt":"매주 쓰는 주간학습안내를 스킬로 만들어줘"},{"id":"harness-fix","label":"실수를 규칙으로","prompt":"방금 틀린 부분을 규칙으로 남겨줘"},{"id":"eval-run","label":"스킬 시험","prompt":"내 스킬 시험해줘"},{"id":"share-skill","label":"동료와 나누기","prompt":"이 스킬을 동료에게 나눌 수 있게 묶어줘"},{"id":"harness-gallery","label":"하네스 예시 100종","prompt":"하네스 예시 중에 학교에 맞는 걸 골라줘"}]},{"id":"aiskill-connect","name":"AI 스킬팩 커넥터편","short":"노션·패들렛·캔바 연결","desc":"노션·패들렛·캔바 원격 MCP 커넥터를 등록하고 하네스별 로그인 방법을 안내합니다.","skills":[{"id":"connect","label":"노션·패들렛·캔바 연결","prompt":"노션 연결해줘"}]}],"catalog":[{"id":"hwpx-plugin","profile":"teacher","repo":"airmang/hwpx-plugins","license":"Apache-2.0","label":"한글(HWPX) 편집 엔진","claude":"plugin hwpx-plugin@hwpx","codex":"plugin hwpx-plugin@hwpx","needs":"-"},{"id":"kordoc","profile":"teacher","repo":"chrisryugj/kordoc","license":"MIT","label":"HWP·HWPX·PDF·DOCX·XLSX 읽기·비교·공문 프리셋 생성(MCP 17개 도구)","claude":"plugin kordoc@kordoc + mcp kordoc (npx -y kordoc mcp)","codex":"mcp kordoc (npx -y kordoc mcp)","needs":"Node.js"},{"id":"hwpx-new","profile":"teacher","repo":"ZZombie04/hwpx_new","license":"MIT","label":"한글 양식 기반 보고서·계획서 생성(MCP)","claude":"uv tool install → hwpx-new setup","codex":"uv tool install → hwpx-new setup","needs":"uv(또는 pipx)·Python 3.9+"},{"id":"markitdown","profile":"teacher","repo":"microsoft/markitdown","license":"MIT","label":"PDF·PPT·워드·엑셀 → 텍스트 변환(MCP)","claude":"mcp markitdown (uvx markitdown-mcp)","codex":"mcp markitdown (uvx markitdown-mcp)","needs":"uv"},{"id":"pptx-maker","profile":"teacher","repo":"ZZombie04/pptx_maker","license":"MIT","label":"한국어 발표 자료(PPTX) 엔진 — 초등·중등 수업, 교사 연수, 학부모 설명회 덱 생성·자동 점검(MCP 16개 도구)","claude":"uv tool install → pptx-maker setup","codex":"uv tool install → pptx-maker setup","needs":"uv·Python 3.9+"},{"id":"playwright","profile":"teacher","repo":"microsoft/playwright","license":"Apache-2.0","label":"브라우저 자동화(RPA) — 웹 양식 입력·자료 수집(MCP)","claude":"mcp playwright (npx -y @playwright/mcp@latest)","codex":"mcp playwright (npx -y @playwright/mcp@latest)","needs":"Node.js"},{"id":"firecrawl","profile":"teacher","repo":"firecrawl/firecrawl-mcp-server","license":"MIT","label":"웹사이트 내용 통째로 수집·검색·읽기(MCP, 키 없이 쓰는 무료 구간)","claude":"mcp firecrawl (https://mcp.firecrawl.dev/v2/mcp)","codex":"mcp firecrawl (https://mcp.firecrawl.dev/v2/mcp)","needs":"-"},{"id":"perplexity","profile":"teacher","repo":"perplexityai/modelcontextprotocol","license":"MIT","label":"최신 뉴스·문서를 찾아보고 답변(MCP) — 유료 API 키가 있을 때만 연결","claude":"mcp perplexity (npx -y @perplexity-ai/mcp-server, PERPLEXITY_API_KEY 있을 때)","codex":"mcp perplexity (npx -y @perplexity-ai/mcp-server, PERPLEXITY_API_KEY 있을 때)","needs":"Node.js, Perplexity API 키(유료)"},{"id":"claude-in-chrome","profile":"teacher","repo":"anthropics/claude-code","name":"Claude in Chrome","url":"https://code.claude.com/docs/en/chrome","license":"-","label":"크롬 연결 — 지금 열어 둔 탭 읽기·클릭(Claude in Chrome 확장)","claude":"안내 claude --chrome","codex":"-","needs":"크롬 확장 설치, Claude 유료 요금제"},{"id":"harness","profile":"teacher","repo":"revfactory/harness","license":"Apache-2.0","label":"한 문장으로 에이전트 팀·스킬 만들기(하네스 팩토리)","claude":"plugin harness@harness-marketplace","codex":"skills add","needs":"Codex: Node.js"},{"id":"harness-100","profile":"teacher","repo":"revfactory/harness-100","license":"Apache-2.0","label":"하네스 예시 100종(한국어) — AI 스킬팩 harness-gallery 스킬로 필요한 것만 가져오기","claude":"가져오기 스킬","codex":"가져오기 스킬","needs":"git"},{"id":"stop-slop-ko","profile":"teacher","repo":"leeandev/stop-slop-ko","license":"MIT","label":"한국어 보고서·공문·메일의 \"AI 티\"(줄표, 가운뎃점 나열, 번역투) 걷어내기, docx·pptx·xlsx 검사기","claude":"plugin stop-slop-ko@stop-slop-ko","codex":"plugin stop-slop-ko@stop-slop-ko","needs":"Python(검사기·자동 안내)"},{"id":"ui-ux-pro-max","profile":"creator","repo":"nextlevelbuilder/ui-ux-pro-max-skill","license":"MIT","label":"UI·UX 디자인 지식(웹페이지·에듀테크 화면)","claude":"plugin ui-ux-pro-max@ui-ux-pro-max-skill","codex":"skills add","needs":"Codex: Node.js"},{"id":"taste-skill","profile":"creator","repo":"Leonxlnx/taste-skill","license":"MIT","label":"세련된 프런트엔드 디자인 감각","claude":"plugin taste-skill@taste-skill","codex":"skills add","needs":"Codex: Node.js"},{"id":"impeccable","profile":"creator","repo":"pbakaus/impeccable","license":"Apache-2.0","label":"디자인 다듬기·점검(/impeccable polish·audit)","claude":"plugin impeccable@impeccable","codex":"skills add","needs":"Codex: Node.js"},{"id":"watch","profile":"creator","repo":"bradautomates/claude-video","license":"MIT","label":"영상 보고 요약(유튜브·파일 → 장면·자막)","claude":"plugin watch@claude-video","codex":"plugin watch@claude-video","needs":"Python 3.10+, ffmpeg, yt-dlp(실행 시)"},{"id":"sprite-gen","profile":"creator","repo":"aldegad/sprite-gen","license":"Apache-2.0","label":"게임·애니메이션용 스프라이트 이미지 만들기","claude":"skills add","codex":"skills add","needs":"Node.js(설치), Python(실행)"},{"id":"instagram-agent","profile":"creator","repo":"Jakeschincariol/instagram-agent-skill","license":"MIT","label":"인스타그램 스킬 13종 — 아이디어 한 줄로 훅·릴스 대본·화면 자막·캡션(올리기는 직접)","claude":"plugin instagram-agent@instagram-agent-skill","codex":"plugin instagram-agent@instagram-agent-skill","needs":"Python 3(점검 도구)"},{"id":"youtube-agent","profile":"creator","repo":"Jakeschincariol/youtube-agent-skill","license":"MIT","label":"유튜브 스킬 11종 — 아이디어 한 줄로 대본(훅 점수 포함)·제목과 썸네일 점검·편집 목록·쇼츠·채널 점검(올리기는 직접)","claude":"plugin youtube-agent@youtube-agent-skill","codex":"plugin youtube-agent@youtube-agent-skill","needs":"Python 3(점검 도구)"},{"id":"glif","profile":"creator","repo":"glifxyz/glif-mcp-server","license":"MIT","label":"이미지·영상·음성 AI 수백 개 연결(Glif)","claude":"plugin glif@glif + mcp glif (https://glif.app/api/mcp)","codex":"plugin glif@glif","needs":"Glif 계정 로그인(크레딧)"},{"id":"cinetic","profile":"creator","repo":"Leonxlnx/cinetic","license":"MIT","label":"문장 한두 줄로 소개·출시 영상(소리 포함) 제작 스킬","claude":"skills add Leonxlnx/cinetic (macOS·Linux·WSL2)","codex":"skills add Leonxlnx/cinetic (macOS·Linux·WSL2)","needs":"bash, Node 22+, ffmpeg 6+, Python 3.11+, Chromium"},{"id":"prompt-motion","profile":"creator","repo":"prompt-motion.com","name":"Prompt Motion","url":"https://prompt-motion.com","license":"-","label":"클로드로 만든 모션 영상 234개와 프롬프트 원문 모음(로그인 없음, 2026-10-14 기준) — 영상·프롬프트는 각 원작자 것","claude":"링크 사이트에서 Copy","codex":"링크 사이트에서 Copy","needs":"-"},{"id":"manim","profile":"creator","repo":"ManimCommunity/manim","license":"MIT","label":"수학·과학 개념 설명 애니메이션(수업 영상 스킬이 필요할 때 파이썬 환경에 설치)","claude":"필요할 때 설치 (pip install manim)","codex":"필요할 때 설치 (pip install manim)","needs":"Python, ffmpeg, Linux는 cairo·pango"},{"id":"edge-tts","profile":"creator","repo":"rany2/edge-tts","license":"LGPL-3.0","label":"한국어 음성 합성(대본을 인터넷 음성 서비스로 보냄 — 학생 정보 금지)","claude":"필요할 때 설치 (pip install edge-tts)","codex":"필요할 때 설치 (pip install edge-tts)","needs":"Python, 인터넷"},{"id":"superpowers","profile":"dev","repo":"obra/superpowers-marketplace","license":"MIT","label":"계획→구현→검증 개발 습관 스킬 모음","claude":"plugin superpowers@superpowers-marketplace","codex":"skills add obra/superpowers","needs":"Codex: Node.js"},{"id":"karpathy-skills","profile":"dev","repo":"multica-ai/andrej-karpathy-skills","license":"확인 필요(라이선스 파일 없음)","label":"카파시식 코딩 지침","claude":"plugin andrej-karpathy-skills@karpathy-skills","codex":"skills add","needs":"Codex: Node.js"},{"id":"caveman","profile":"dev","repo":"JuliusBrussee/caveman","license":"Apache-2.0/MIT","label":"응답 압축으로 토큰 절약","claude":"plugin caveman@caveman","codex":"skills add","needs":"Codex: Node.js"},{"id":"codex-plugin-cc","profile":"dev","repo":"openai/codex-plugin-cc","license":"Apache-2.0","label":"Claude Code에서 Codex에게 검토·작업 맡기기","claude":"plugin codex@openai-codex (Codex가 있을 때만)","codex":"-","needs":"Codex 설치·로그인"},{"id":"agent-reach","profile":"dev","repo":"Panniantong/Agent-Reach","license":"MIT","label":"에이전트가 웹·SNS를 읽게 하는 도구(설치는 에이전트가 안내)","claude":"skills add","codex":"skills add","needs":"Node.js, 이후 Python"},{"id":"antigravity-sdk","profile":"dev","repo":"Google-Antigravity/antigravity-sdk-python","license":"Apache-2.0","label":"Google Antigravity SDK(파이썬)로 에이전트 만드는 법을 알려 주는 스킬 — SDK 설치(pip)와 Gemini API 키는 따로 필요(알파 버전)","claude":"skills add","codex":"skills add","needs":"Node.js(설치), Python 3.10+·Gemini API 키(SDK를 쓸 때)"},{"id":"ecc","profile":"dev","repo":"affaan-m/ECC","license":"MIT","label":"Everything Claude Code — 스킬 1,000여 개(마켓플레이스만 등록, 골라 설치)","claude":"marketplace ecc","codex":"marketplace ecc","needs":"-"},{"id":"wshobson-agents","profile":"dev","repo":"wshobson/agents","license":"MIT","label":"개발 워크플로 플러그인 90여 종(마켓플레이스만 등록)","claude":"marketplace claude-code-workflows","codex":"marketplace claude-code-workflows","needs":"-"},{"id":"google-skills","profile":"dev","repo":"google/skills","license":"Apache-2.0","label":"Google Cloud 스킬 17종(마켓플레이스만 등록)","claude":"marketplace google-plugins","codex":"marketplace google-plugins","needs":"-"},{"id":"claude-mem","profile":"dev","repo":"thedotmack/claude-mem","license":"Apache-2.0","label":"세션 기억 플러그인(백그라운드 작업자 실행 — 마켓플레이스만 등록)","claude":"marketplace thedotmack","codex":"marketplace claude-mem-local","needs":"Node.js 20+"}],"linksOnly":[{"repo":"hesreallyhim/awesome-claude-code","license":"CC BY-NC-ND 4.0","why":"설치물이 아닌 추천 목록. 링크로만 안내한다."},{"repo":"zhuyansen/awesome-claude-video-skills","license":"CC0 1.0 (목록 자체)","why":"영상 만들기 스킬 모음 목록(542개 저장소, 매일 갱신). 설치물이 아닌 추천 목록이라 링크로만 안내한다. 각 스킬의 라이선스는 원 저장소를 따른다."},{"repo":"lifeofpi-ux/ppt-automation","license":"확인 불가","why":"2026-10-13 기준 공개 저장소로 접근되지 않음(비공개 또는 이동). 공개되면 creator 묶음에 추가한다."}],"profiles":{"teacher":"기본. 한글·문서·업무 자동화(RPA)·웹 수집·하네스","creator":"웹·디자인·영상(모션그래픽)·인스타그램·유튜브 자료 만들기","dev":"고급·개발자용. 큰 모음은 마켓플레이스만 등록","all":"teacher + creator + dev"}};
+  var SITE = "https://ai-skillpack.vercel.app";
+  var LEAD = "AI 스킬팩을 설치해줘. 아래 명령을 한 글자도 바꾸지 말고 그대로 실행해줘. {wait} 끝나면 설치된 것과 실패한 것을 짧게 알려줘.";
+  var WAIT = "5~10분 걸리니 시간 제한에 걸리지 않게 백그라운드로 실행하고 끝날 때까지 기다려줘.";
+  var body = document.body;
+
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem("aiskill." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem("aiskill." + k, JSON.stringify(v)); } catch (e) { /* 저장 못 해도 화면은 그대로 */ } }
+  };
+
+  function detect() {
+    var ua = navigator.userAgent || "";
+    var p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    var mobile = /iPhone|iPad|iPod|Android/i.test(ua) || (navigator.userAgentData && navigator.userAgentData.mobile);
+    var os = /win/i.test(p) || /Windows/i.test(ua) ? "win" : (/mac|iphone|ipad/i.test(p) || /Mac OS X|Linux/i.test(ua) ? "mac" : "win");
+    if (mobile) os = "win";
+    return { os: os, mobile: !!mobile };
+  }
+  var env = detect();
+  if (env.mobile) body.setAttribute("data-mobile", "1");
+
+  /* 쓰는 AI마다 설치 방법: gui = 앱 채팅창(기본), menu = 앱 메뉴만(Claude), cli = 터미널·VS Code */
+  var ROUTES = { claude: ["gui", "menu", "cli"], codex: ["gui", "cli"] };
+  var state = {
+    host: store.get("host", "claude"),
+    os: store.get("os", env.os),
+    routes: store.get("route2", null)
+  };
+  if (!ROUTES[state.host]) state.host = "claude";
+  if (state.os !== "win" && state.os !== "mac") state.os = env.os;
+  if (!state.routes || typeof state.routes !== "object") state.routes = {};
+  Object.keys(ROUTES).forEach(function (h) { if (ROUTES[h].indexOf(state.routes[h]) < 0) state.routes[h] = "gui"; });
+  var hash = (location.hash || "").replace("#", "");
+  if (hash === "claude" || hash === "codex") state.host = hash;
+
+  var toastEl = document.getElementById("toast"), toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add("on");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove("on"); }, 2200);
+  }
+
+  /* 채팅창에 붙여넣을 설치 문장 = 안내 한 문단 + 명령 한 줄. Windows 명령은 powershell -Command 로 감싸 PowerShell·cmd·Git Bash 어디서 실행돼도 같다 */
+  function lead() { return LEAD.replace("{wait}", WAIT); }
+  function chatCmd(host, os) {
+    return os === "win" ? 'powershell -NoProfile -Command "irm ' + SITE + "/" + host + '.ps1 | iex"' : "curl -fsSL " + SITE + "/" + host + ".sh | sh";
+  }
+  var QUICK = {
+    claude: [
+      '<b>Claude 앱</b>을 <a href="https://claude.com/download" rel="noopener">내려받아</a> 설치하고 로그인 <small>Code 탭은 유료 요금제(Pro 이상)</small>',
+      '앱 위쪽 <b>Code</b> 탭 → <b>Local</b> → <b>폴더 선택</b> <small>예: 문서 안에 만든 AI스킬팩작업 폴더</small>',
+      '아래 문장을 입력창에 <b>붙여넣고 Enter</b> <small>실행 허락을 물으면 명령을 확인하고 허용</small>'
+    ],
+    codex: [
+      '<b>ChatGPT 앱</b>을 <a href="https://chatgpt.com/download" rel="noopener">내려받아</a> 설치하고 로그인 <small>무료 요금제도 가능(사용량은 요금제별)</small>',
+      '새 채팅에서 <b>Codex</b>를 고르고 <b>폴더 열기</b> <small>예: 문서 안에 만든 AI스킬팩작업 폴더</small>',
+      '아래 문장을 입력창에 <b>붙여넣고 Enter</b> <small>승인을 물으면 명령을 확인하고 승인</small>'
+    ]
+  };
+  var WHAT = {
+    claude: "<b>5~10분</b> 걸립니다. AI 스킬팩 5종과 teacher 추천 도구까지 한 번에 넣고, 끝나면 <b>새 대화</b>를 시작하세요.",
+    codex: "<b>5~10분</b> 걸립니다. AI 스킬팩 5종과 teacher 추천 도구까지 한 번에 넣고, 끝나면 앱을 다시 열어 <b>새 대화</b>를 시작하세요."
+  };
+
+  /* 자동 감지 결과를 한 줄로 알려 준다. 고른 값은 이 브라우저에 남아 다음에 열어도 같은 조합으로 보인다 */
+  function detectNote() {
+    var el = document.getElementById("detect-note"); if (!el) return;
+    var os = state.os === "win" ? "Windows" : "macOS", seen = env.os === "win" ? "Windows" : "macOS";
+    var host = state.host === "claude" ? "Claude" : "ChatGPT Codex";
+    if (env.mobile) { el.textContent = "휴대폰에서는 설치할 컴퓨터에 맞게 직접 골라 주세요. 지금은 " + host + " · " + os + " 기준입니다."; return; }
+    el.textContent = state.os === env.os
+      ? "이 컴퓨터를 " + seen + "로 알아보고 맞췄습니다. 지금은 " + host + " · " + os + " 기준입니다."
+      : "직접 고른 " + host + " · " + os + " 기준입니다. (이 컴퓨터는 " + seen + "로 보입니다)";
+  }
+  function setPressed(sel, attr, val) {
+    document.querySelectorAll(sel).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === val)); });
+  }
+  function apply() {
+    body.setAttribute("data-os", state.os);
+    body.setAttribute("data-host", state.host);
+    body.setAttribute("data-route", state.routes[state.host]);
+    setPressed("[data-set-os]", "data-set-os", state.os);
+    setPressed(".seg [data-set-host]", "data-set-host", state.host);
+    document.querySelectorAll(".tab").forEach(function (t) {
+      var on = t.getAttribute("data-set-host") === state.host;
+      t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+    });
+    document.querySelectorAll("[data-host-panel]").forEach(function (panel) {
+      var h = panel.getAttribute("data-host-panel"), r = state.routes[h];
+      panel.hidden = h !== state.host;
+      panel.querySelectorAll("[data-set-route]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-set-route") === r)); });
+      panel.querySelectorAll("[data-route-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-route-panel") !== r; });
+    });
+    document.querySelector("[data-quick-cmd]").textContent = lead(false) + "\n" + chatCmd(state.host, state.os);
+    document.querySelectorAll("[data-quick-step]").forEach(function (li) { li.innerHTML = QUICK[state.host][Number(li.getAttribute("data-quick-step"))]; });
+    document.querySelector("[data-quick-what]").innerHTML = WHAT[state.host];
+    detectNote();
+    var bo = document.getElementById(state.os === "win" ? "b-os-win" : "b-os-mac");
+    var bfm = document.getElementById("b-form");
+    if (bo && !(bfm && bfm.dataset.tOs)) { bo.checked = true; }
+    var bh = document.getElementById(state.host === "claude" ? "b-host-claude" : "b-host-codex");
+    if (bh && !(bfm && bfm.dataset.tHost) && !document.getElementById("b-host-both").checked) { bh.checked = true; }
+    build();
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-set-host],[data-set-os],[data-set-route]");
+    if (!t) return;
+    if (t.hasAttribute("data-set-host")) { state.host = t.getAttribute("data-set-host"); store.set("host", state.host); }
+    if (t.hasAttribute("data-set-os")) { state.os = t.getAttribute("data-set-os"); store.set("os", state.os); }
+    if (t.hasAttribute("data-set-route")) {
+      var r = t.getAttribute("data-set-route"), panel = t.closest("[data-host-panel]");
+      var h = panel ? panel.getAttribute("data-host-panel") : state.host;
+      if (ROUTES[h].indexOf(r) < 0) h = "claude";   /* 앱 메뉴만(menu)은 Claude에만 있다 */
+      state.host = h; state.routes[h] = r;
+      store.set("host", state.host); store.set("route2", state.routes);
+    }
+    apply();
+    if (t.tagName === "A") { e.preventDefault(); document.getElementById("install").scrollIntoView(); }
+  });
+
+  /* 탭 키보드 */
+  document.querySelector(".tabs").addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+    var i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    state.host = n.getAttribute("data-set-host"); store.set("host", state.host); apply(); n.focus();
+  });
+
+  /* 복사 */
+  function selectNode(node) {
+    try { var r = document.createRange(); r.selectNodeContents(node); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) { }
+  }
+  function copy(text, btn, node) {
+    var done = function (ok) {
+      if (!ok && node) selectNode(node);
+      if (btn) {
+        btn.classList.add("done");
+        if (btn.classList.contains("copy")) { btn.textContent = ok ? "복사됨" : "선택됨"; }
+        setTimeout(function () { btn.classList.remove("done"); if (btn.classList.contains("copy")) btn.textContent = "복사"; }, 1600);
+      }
+      toast(ok ? "복사했습니다. 붙여넣어 쓰세요." : (node ? "선택했습니다. Ctrl+C(맥은 ⌘+C)로 복사하세요." : "복사가 막혀 있습니다. 글자를 직접 선택해 복사하세요."));
+    };
+    try {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } catch (e) { done(false); }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".copy,[data-copy]");
+    if (!b) return;
+    if (b.hasAttribute("data-copy")) { copy(b.getAttribute("data-copy"), b, null); return; }
+    var from = b.getAttribute("data-copy-from");
+    var code = from ? document.querySelector(from) : b.parentNode.querySelector("code");
+    if (code) copy(code.textContent, b, code);
+  });
+
+  /* 단계 진도 */
+  function setupSteps(list) {
+    var id = list.getAttribute("data-steps");
+    var prog = document.querySelector('[data-progress="' + id + '"]');
+    var marks = Array.prototype.slice.call(list.querySelectorAll(".mark"));
+    var dots = prog.querySelector(".dots"), txt = prog.querySelector(".txt"), stamp = prog.querySelector(".stamp");
+    var done = store.get("done." + id, []);
+    marks.forEach(function (m, i) {
+      var svgNS = "http://www.w3.org/2000/svg";
+      var svg = document.createElementNS(svgNS, "svg"); svg.setAttribute("viewBox", "0 0 100 60"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
+      var path = document.createElementNS(svgNS, "path");
+      path.setAttribute("d", "M58 6 C 26 3, 4 14, 5 31 C 6 49, 34 57, 60 55 C 86 53, 98 40, 95 25 C 92 10, 70 3, 44 6");
+      path.setAttribute("vector-effect", "non-scaling-stroke");
+      svg.appendChild(path); m.querySelector(".pnum").appendChild(svg);
+      m.setAttribute("aria-label", (i + 1) + "단계 완료 표시");
+      m.addEventListener("click", function () {
+        var k = done.indexOf(i);
+        if (k >= 0) done.splice(k, 1); else done.push(i);
+        store.set("done." + id, done); render();
+      });
+      var d = document.createElement("i"); dots.appendChild(d);
+    });
+    prog.querySelector(".reset").addEventListener("click", function () { done = []; store.set("done." + id, done); render(); });
+    function render() {
+      marks.forEach(function (m, i) { var on = done.indexOf(i) >= 0; m.setAttribute("aria-pressed", String(on)); m.querySelector(".hint").textContent = on ? "완료" : "눌러서 완료 표시"; });
+      Array.prototype.forEach.call(dots.children, function (d, i) { d.className = done.indexOf(i) >= 0 ? "on" : ""; });
+      var n = done.length, total = marks.length;
+      txt.textContent = n === total ? "동기화 완료! " + total + "단계를 모두 마쳤습니다" : "동기화 " + n + " / " + total + "단계";
+      stamp.classList.toggle("on", n === total);
+    }
+    render();
+  }
+  document.querySelectorAll("[data-steps]").forEach(setupSteps);
+
+  /* 설치 문장 만들기 */
+  var PROFILES = ["teacher", "creator", "dev"];
+  function val(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ""; }
+  function checked(id) { var el = document.getElementById(id); return !!(el && el.checked); }
+  function syncBundles() {
+    document.querySelectorAll("[data-pick-bundle]").forEach(function (b) {
+      var on = checked("b-p-" + b.getAttribute("data-pick-bundle"));
+      b.setAttribute("aria-pressed", String(on));
+      b.textContent = on ? "설치 문장에 넣음" : "설치 문장에 넣기";
+    });
+  }
+  function build() {
+    syncBundles();
+    var host = val("b-host"), os = val("b-os");
+    var profiles = PROFILES.filter(function (p) { return checked("b-p-" + p); });
+    var inst = checked("b-install"), tools = checked("b-tools"), nohwpx = checked("b-nohwpx");
+    /* teacher 묶음만, 기본 옵션이면 사이트의 짧은 설치 주소(claude·codex)와 같다 */
+    var preset = (host === "claude" || host === "codex") && profiles.join(",") === "teacher" && inst && tools && !nohwpx;
+    var notes = [], term, chat;
+    if (os === "mac") {
+      if (preset) {
+        term = "curl -fsSL " + SITE + "/" + host + ".sh | sh";
+      } else {
+        var f = [];
+        if (host === "claude") f.push("--claude"); if (host === "codex") f.push("--codex");
+        if (!profiles.length) f.push("--aiskill-only"); else if (profiles.join(",") !== "teacher") f.push("--profile " + profiles.join(","));
+        if (inst) { if (host !== "codex") f.push("--install-claude"); if (host !== "claude") f.push("--install-codex"); }
+        if (tools) f.push("--with-tools");
+        if (nohwpx) f.push("--no-hwpx");
+        term = "curl -fsSL " + SITE + "/install.sh | sh" + (f.length ? " -s -- " + f.join(" ") : "");
+      }
+      chat = term;
+    } else if (preset) {
+      term = "irm " + SITE + "/" + host + ".ps1 | iex";
+      chat = chatCmd(host, "win");
+    } else {
+      var v = [];
+      if (host === "claude" || host === "codex") v.push(["AISKILL_ONLY", host]);
+      if (!profiles.length) v.push(["AISKILL_RECS", "0"]); else if (profiles.join(",") !== "teacher") v.push(["AISKILL_PROFILE", profiles.join(",")]);
+      if (inst) { if (host !== "codex") v.push(["AISKILL_INSTALL_CLAUDE", "1"]); if (host !== "claude") v.push(["AISKILL_INSTALL_CODEX", "1"]); }
+      if (tools) v.push(["AISKILL_WITH_TOOLS", "1"]);
+      if (nohwpx) v.push(["AISKILL_HWPX", "0"]);
+      var ps = v.map(function (p) { return "$env:" + p[0] + '="' + p[1] + '"'; }).join("; ");
+      var any = v.map(function (p) { return "[Environment]::SetEnvironmentVariable('" + p[0] + "','" + p[1] + "')"; }).join("; ");
+      term = (v.length ? ps + "; " : "") + "irm " + SITE + "/install.ps1 | iex" + (v.length ? "; Remove-Item Env:AISKILL_* -ErrorAction SilentlyContinue" : "");
+      chat = 'powershell -NoProfile -Command "' + (v.length ? any + "; " : "") + "irm " + SITE + '/install.ps1 | iex"';
+    }
+    document.getElementById("b-pr").textContent = os === "win" ? "PS>" : "%";
+    document.getElementById("b-cmd").textContent = term;
+    document.getElementById("b-chat").textContent = lead() + "\n" + chat;
+    if (!profiles.length) notes.push("추천 도구 없이 AI 스킬팩 5종만 설치합니다.");
+    else notes.push("묶음: " + profiles.join(" + ") + (profiles.indexOf("dev") >= 0 ? " (dev의 큰 모음은 목록만 등록하고 골라 설치)" : ""));
+    if (host === "both") notes.push(inst ? "Claude Code와 Codex 모두에 설치하고, 없는 쪽은 새로 설치합니다." : "컴퓨터에서 찾은 Claude Code·Codex에만 설치합니다.");
+    if (!tools) notes.push("Node.js·uv·Git이 없으면 일부 추천 도구는 건너뜁니다.");
+    if (os === "win") notes.push("① 문장 속 명령은 PowerShell·명령 프롬프트·Git Bash 어디서 실행돼도 됩니다. ② 명령은 PowerShell 전용입니다(끝의 Remove-Item은 이 창에 남은 설정값을 지웁니다).");
+    var ul = document.getElementById("b-notes"); ul.innerHTML = "";
+    notes.forEach(function (n) { var li = document.createElement("li"); li.textContent = n; ul.appendChild(li); });
+  }
+  var bform = document.getElementById("b-form");
+  bform.addEventListener("submit", function (e) { e.preventDefault(); });
+  bform.addEventListener("change", function (e) { if (e.target && e.target.name === "b-os") bform.dataset.tOs = "1"; if (e.target && e.target.name === "b-host") bform.dataset.tHost = "1"; build(); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pick-bundle]");
+    if (!b) return;
+    var el = document.getElementById("b-p-" + b.getAttribute("data-pick-bundle"));
+    if (!el) return;
+    el.checked = !el.checked; build();
+    toast((el.checked ? "설치 문장에 넣었습니다" : "설치 문장에서 뺐습니다") + ". 아래 '설치 문장 만들기'에서 확인하세요.");
+  });
+
+  /* 바로가기: 주소를 옮기지 않고 해당 위치로 스크롤한다(주소 이동이 막힌 미리 보기에서도 동작) */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var id = a.getAttribute("href").slice(1), el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ block: "start" });
+    try { history.replaceState(null, "", "#" + id); } catch (err) { /* 주소를 못 바꿔도 이동은 된다 */ }
+  });
+
+  apply();
+  if (hash === "claude" || hash === "codex") { var ins = document.getElementById("install"); if (ins) ins.scrollIntoView(); }
+  void DATA;
+})();
+</script>
+
+</body>
+</html>

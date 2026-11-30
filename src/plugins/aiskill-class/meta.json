@@ -1,0 +1,27 @@
+{
+  "name": "aiskill-class",
+  "version": "0.9.0",
+  "author": {
+    "name": "AI 스킬팩",
+    "url": "https://ai-skillpack.vercel.app"
+  },
+  "homepage": "https://ai-skillpack.vercel.app",
+  "repository": "https://github.com/jnsssoll/ai-skillpack",
+  "license": "MIT",
+  "displayName": "AI 스킬팩 수업자료편",
+  "shortDescription": "학습지·지도안·수업·연수·살아있는 PPT·영상·도안",
+  "description": "학습지(수준별), 지도안, 교과서 기반 수업 슬라이드, 슬라이드 안에서 HTML이 실행되는 살아있는 PPT(퀴즈·조작·타이머), 수업 설명·소개 영상(초안), 페이퍼크래프트 전개도, 컬러링 도안, 루브릭을 초안으로 만듭니다.",
+  "keywords": [
+    "teacher",
+    "worksheet",
+    "lesson-plan",
+    "rubric",
+    "video",
+    "pptx"
+  ],
+  "category": "productivity",
+  "defaultPrompt": [
+    "초4 과학 물의 상태 변화 학습지 3수준",
+    "5학년 국어 지도안 약안"
+  ]
+}

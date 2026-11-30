@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "aiskill-start",
+  "displayName": "AI 스킬팩 시작편",
+  "version": "0.9.0",
+  "description": "교사 맞춤 지침(CLAUDE.md·AGENTS.md)을 만드는 설정 마법사, 학생 개인정보 가드, 설치 점검. AI 스킬팩을 쓰려면 가장 먼저 설치합니다.",
+  "author": {
+    "name": "AI 스킬팩",
+    "url": "https://ai-skillpack.vercel.app"
+  },
+  "homepage": "https://ai-skillpack.vercel.app",
+  "repository": "https://github.com/jnsssoll/ai-skillpack",
+  "license": "MIT",
+  "keywords": [
+    "teacher",
+    "korean",
+    "setup",
+    "privacy"
+  ]
+}

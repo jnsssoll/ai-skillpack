@@ -1,0 +1,41 @@
+{
+  "name": "aiskill-start",
+  "version": "0.9.0",
+  "description": "교사 맞춤 지침(CLAUDE.md·AGENTS.md)을 만드는 설정 마법사, 학생 개인정보 가드, 설치 점검. AI 스킬팩을 쓰려면 가장 먼저 설치합니다.",
+  "author": {
+    "name": "AI 스킬팩",
+    "url": "https://ai-skillpack.vercel.app"
+  },
+  "homepage": "https://ai-skillpack.vercel.app",
+  "repository": "https://github.com/jnsssoll/ai-skillpack",
+  "license": "MIT",
+  "keywords": [
+    "teacher",
+    "korean",
+    "setup",
+    "privacy"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AI 스킬팩 시작편",
+    "shortDescription": "설정 마법사와 개인정보 가드",
+    "longDescription": "교사 맞춤 지침(CLAUDE.md·AGENTS.md)을 만드는 설정 마법사, 학생 개인정보 가드, 설치 점검. AI 스킬팩을 쓰려면 가장 먼저 설치합니다.",
+    "developerName": "AI 스킬팩",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "설정 시작해줘",
+      "AI 스킬팩 점검해줘"
+    ],
+    "brandColor": "#0B2BB8"
+  },
+  "hooks": "./hooks/hooks.json",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup/SKILL.md"
+    }
+  }
+}
