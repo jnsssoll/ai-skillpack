@@ -54,14 +54,14 @@ SKILLS = {
     "setup": ("내 맞춤 지침 만들기", "설정 시작해줘"),
     "privacy-guard": ("학생 개인정보 가드", "이 파일에 개인정보 있는지 점검해줘"),
     "checkup": ("설치 점검", "AI 스킬팩 점검해줘"),
-    "worksheet": ("수준별 학습지", "4학년 분수 덧셈 학습지를 수준별로 3장 만들어줘"),
-    "lesson-plan": ("수업 지도안", "5학년 사회 '조선의 건국' 40분 지도안 써줘"),
-    "class-slides": ("수업 슬라이드", "이 지도안으로 수업 슬라이드 만들어줘"),
-    "live-pptx": ("살아있는 PPT", "분수 수업을 눌러 보는 살아있는 PPT로 만들어줘"),
-    "class-video": ("수업 영상", "분수의 덧셈을 설명하는 1분 영상 만들어줘"),
-    "papercraft": ("페이퍼크래프트 도안", "태양계 행성 페이퍼크래프트 도안 만들어줘"),
-    "coloring": ("컬러링 도안", "가을 주제 컬러링 도안 만들어줘"),
-    "rubric": ("평가 루브릭", "모둠 발표 평가 루브릭을 3단계로 만들어줘"),
+    "worksheet": ("수준별 학습지", "고등학교 정보 '이진 탐색' 학습지를 수준별로 3장 만들어줘"),
+    "lesson-plan": ("수업 지도안", "고등학교 정보 '정렬 알고리즘 비교' 50분 지도안 써줘"),
+    "class-slides": ("수업 슬라이드", "이 지도안으로 파이썬 실습 수업 슬라이드 만들어줘"),
+    "live-pptx": ("살아있는 PPT", "선택 정렬 과정을 눌러 보는 살아있는 PPT로 만들어줘"),
+    "class-video": ("수업 영상", "지도학습과 비지도학습의 차이를 설명하는 1분 영상 만들어줘"),
+    "papercraft": ("페이퍼크래프트 도안", "컴퓨터 구성 요소(CPU·메모리·저장장치) 페이퍼크래프트 도안 만들어줘"),
+    "coloring": ("컬러링 도안", "이미지의 디지털 표현을 배우는 픽셀 컬러링 도안 만들어줘"),
+    "rubric": ("평가 루브릭", "파이썬 프로그래밍 프로젝트 평가 루브릭을 3단계로 만들어줘"),
     "gongmun": ("공문 처리 하네스", "받은 공문 정리하고 할 일 뽑아줘"),
     "newsletter": ("가정통신문", "현장체험학습 가정통신문 초안 써줘"),
     "pumui": ("품의 산출내역", "과학실 물품 품의 산출내역 만들어줘"),
@@ -308,7 +308,7 @@ def qr_svg(url: str) -> str:
                 x += 1
     return (f'<svg class="qr" viewBox="0 0 {n} {n}" role="img" aria-label="{SITE_HOST} QR 코드" '
             f'shape-rendering="crispEdges"><rect width="{n}" height="{n}" fill="#ffffff"/>'
-            f'<path fill="#050b2e" d="{"".join(path)}"/></svg>')
+            f'<path fill="#2b1d14" d="{"".join(path)}"/></svg>')
 
 
 def site_data(version: str) -> dict:
@@ -428,7 +428,7 @@ def full_document(fragment: str, version: str) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#0b2bb8">
+<meta name="theme-color" content="#a8401a">
 <link rel="canonical" href="{SITE}/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">

@@ -6,3 +6,6 @@ Thumbs.db
 /input_docs/
 .env
 /dist/
+
+.vercel
+.env*

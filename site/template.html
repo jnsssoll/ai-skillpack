@@ -2,45 +2,45 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 
 /* Layout: 밝은 하늘빛 모눈 바탕 위에 흰 카드를 쌓는다. 위쪽 '동기화 콘솔'에서 쓰는 AI와 컴퓨터를 고르면 아래 모든 안내가 그 조합으로 맞춰진다.
    색은 코발트(행동)·라임(강조·완료)·노랑(알림 띠) 세 가지만 쓰고, 명령 상자만 짙은 남색으로 가라앉힌다. */
 :root {
-  --bg: #eef3fd;
-  --bg-2: #e0e9fb;
+  --bg: #faf5ec;
+  --bg-2: #f2e9da;
   --card: #ffffff;
-  --ink: #050b2e;
-  --ink-2: #4a5578;
-  --line: #c9d8f5;
-  --grid: rgba(11, 43, 184, .045);
-  --cobalt: #0b2bb8;
-  --cobalt-2: #1740d9;
-  --sky: #3d7bfa;
-  --mist: #dbe6fc;
-  --lime: #c6f654;
-  --lime-ink: #1a2a00;
-  --lime-soft: #f1fbd3;
-  --yellow: #fcd23c;
-  --yellow-soft: #fff6cf;
-  --navy: #050b2e;
-  --navy-2: #0e1a4f;
-  --on-navy: #eef3fd;
-  --on-navy-2: #a9b8e3;
-  --action: #0b2bb8;
+  --ink: #2b1d14;
+  --ink-2: #6b5646;
+  --line: #e5d5bd;
+  --grid: rgba(168, 64, 26, .045);
+  --cobalt: #a8401a;
+  --cobalt-2: #bf5128;
+  --sky: #d9774a;
+  --mist: #f5e2d0;
+  --lime: #ffd27a;
+  --lime-ink: #3a2400;
+  --lime-soft: #fff0d1;
+  --yellow: #2f7d72;
+  --yellow-soft: #e2f1ec;
+  --navy: #2b1d14;
+  --navy-2: #44301f;
+  --on-navy: #faf5ec;
+  --on-navy-2: #d9c5ab;
+  --action: #a8401a;
   --action-ink: #ffffff;
-  --link: #0b2bb8;
-  --focus: #1740d9;
+  --link: #a8401a;
+  --focus: #bf5128;
   --warn: #b45309;
   --warn-soft: #fff1e0;
   --ok: #0f7b55;
-  --shadow: 0 1px 0 rgba(11, 43, 184, .05), 0 16px 36px -22px rgba(11, 43, 184, .45);
-  --shadow-pop: 0 2px 0 rgba(5, 11, 46, .06), 0 26px 60px -30px rgba(11, 43, 184, .6);
-  --font-display: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, "D2Coding", monospace;
+  --shadow: 0 1px 0 rgba(168, 64, 26, .05), 0 16px 36px -22px rgba(168, 64, 26, .45);
+  --shadow-pop: 0 2px 0 rgba(43, 29, 20, .06), 0 26px 60px -30px rgba(168, 64, 26, .6);
+  --font-display: "Gowun Batang", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: "IBM Plex Mono", "IBM Plex Sans KR", ui-monospace, "SFMono-Regular", Consolas, "D2Coding", monospace;
   --radius: 16px;
   --wrap: 1120px;
   /* 예전 이름(본문 인라인 스타일·생성 조각이 참조할 수 있어 남겨 둔다) */
@@ -48,18 +48,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #060b24; --bg-2: #0b1436; --card: #0f1a45; --ink: #eef3fd; --ink-2: #a9b8e3; --line: #25346e; --grid: rgba(157, 183, 255, .05);
-    --cobalt: #9db7ff; --cobalt-2: #c3d2ff; --sky: #6d9bff; --mist: #1a2a66; --lime-soft: #26360a; --yellow-soft: #3a3210;
-    --navy: #02061a; --navy-2: #0b1436; --action: #3560ff; --action-ink: #ffffff; --link: #9db7ff; --focus: #c6f654;
+    --bg: #1a120c; --bg-2: #241a12; --card: #2e2218; --ink: #faf5ec; --ink-2: #d9c5ab; --line: #4d3a2a; --grid: rgba(240, 164, 124, .05);
+    --cobalt: #f0a47c; --cobalt-2: #f7c3a5; --sky: #e08a5f; --mist: #4a2f1f; --lime-soft: #4a3a12; --yellow-soft: #1d3b35;
+    --navy: #120c08; --navy-2: #241a12; --action: #c25326; --action-ink: #ffffff; --link: #f0a47c; --focus: #ffd27a;
     --warn: #ffb469; --warn-soft: #3a2710; --ok: #6fe0b3;
     --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 16px 36px -22px rgba(0, 0, 0, .8); --shadow-pop: 0 2px 0 rgba(0, 0, 0, .3), 0 26px 60px -30px rgba(0, 0, 0, .9);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #060b24; --bg-2: #0b1436; --card: #0f1a45; --ink: #eef3fd; --ink-2: #a9b8e3; --line: #25346e; --grid: rgba(157, 183, 255, .05);
-  --cobalt: #9db7ff; --cobalt-2: #c3d2ff; --sky: #6d9bff; --mist: #1a2a66; --lime-soft: #26360a; --yellow-soft: #3a3210;
-  --navy: #02061a; --navy-2: #0b1436; --action: #3560ff; --action-ink: #ffffff; --link: #9db7ff; --focus: #c6f654;
+  --bg: #1a120c; --bg-2: #241a12; --card: #2e2218; --ink: #faf5ec; --ink-2: #d9c5ab; --line: #4d3a2a; --grid: rgba(240, 164, 124, .05);
+  --cobalt: #f0a47c; --cobalt-2: #f7c3a5; --sky: #e08a5f; --mist: #4a2f1f; --lime-soft: #4a3a12; --yellow-soft: #1d3b35;
+  --navy: #120c08; --navy-2: #241a12; --action: #c25326; --action-ink: #ffffff; --link: #f0a47c; --focus: #ffd27a;
   --warn: #ffb469; --warn-soft: #3a2710; --ok: #6fe0b3;
   --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 16px 36px -22px rgba(0, 0, 0, .8); --shadow-pop: 0 2px 0 rgba(0, 0, 0, .3), 0 26px 60px -30px rgba(0, 0, 0, .9);
   color-scheme: dark;
@@ -90,7 +90,7 @@ img, svg { max-width: 100%; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* 알림 띠(모임 일정) */
-.eventbar { background: var(--yellow); color: #050b2e; font-weight: 700; font-size: .9rem; }
+.eventbar { background: var(--yellow); color: #2b1d14; font-weight: 700; font-size: .9rem; }
 .eventbar .wrap { display: flex; align-items: center; gap: 4px 14px; flex-wrap: wrap; min-height: 40px; padding-block: 7px; }
 .eventbar svg { width: 20px; height: 20px; flex: none; }
 .eventbar b { font-weight: 900; }
@@ -128,7 +128,7 @@ img, svg { max-width: 100%; }
 .btn svg { width: 20px; height: 20px; flex: none; }
 .btn-ink { background: var(--action); color: var(--action-ink); }
 .btn-ink:hover { background: var(--cobalt-2); }
-:root[data-theme="dark"] .btn-ink:hover { background: #4a72ff; }
+:root[data-theme="dark"] .btn-ink:hover { background: #d4693f; }
 .btn-ghost { border-color: var(--line); color: var(--ink); background: var(--card); }
 .btn-ghost:hover { border-color: var(--cobalt); }
 .mobile-note { display: none; margin-top: 14px; font-size: .92rem; font-weight: 600; background: var(--yellow-soft); border-radius: 12px; padding: 10px 14px; }
@@ -170,7 +170,7 @@ body[data-mobile="1"] .mobile-note { display: block; }
 .cmd code { flex: 1; min-width: 0; padding: 13px 12px; font: 500 .9rem/1.55 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; word-break: keep-all; }
 .cmd .copy { flex: none; align-self: flex-start; margin: 9px 9px 9px 0; border: 0; border-radius: 10px; background: var(--lime); color: var(--lime-ink); padding: 0 16px; min-height: 40px; font-size: .9rem; font-weight: 800; min-width: 76px; transition: filter .15s; }
 .cmd .copy:hover { filter: brightness(1.06); }
-.cmd .copy.done { background: var(--yellow); color: #050b2e; }
+.cmd .copy.done { background: var(--yellow); color: #2b1d14; }
 .cmd.big code { font-size: .98rem; padding-block: 16px; }
 .cmd.big .pr { padding-block: 16px; font-size: .95rem; }
 
@@ -208,7 +208,7 @@ main .hero-grid { padding-block: 0; }
 .progress .dots i.on { background: var(--lime); border-color: var(--lime); }
 .progress .txt { font-weight: 800; }
 .progress .reset { margin-left: 4px; border: 0; background: none; color: var(--ink-2); font-size: .86rem; text-decoration: underline; text-underline-offset: 3px; }
-.stamp { position: absolute; right: 4px; top: -26px; min-width: 132px; padding: 14px 16px 12px; border-radius: 18px; display: grid; place-items: center; text-align: center; background: var(--lime); color: var(--lime-ink); font: 900 1.15rem/1.15 var(--font-display); letter-spacing: -.02em; transform: rotate(-7deg) scale(.4); opacity: 0; pointer-events: none; box-shadow: 0 14px 26px -16px rgba(5, 11, 46, .7); transition: transform .45s cubic-bezier(.2, 1.6, .4, 1), opacity .2s; }
+.stamp { position: absolute; right: 4px; top: -26px; min-width: 132px; padding: 14px 16px 12px; border-radius: 18px; display: grid; place-items: center; text-align: center; background: var(--lime); color: var(--lime-ink); font: 900 1.15rem/1.15 var(--font-display); letter-spacing: -.02em; transform: rotate(-7deg) scale(.4); opacity: 0; pointer-events: none; box-shadow: 0 14px 26px -16px rgba(43, 29, 20, .7); transition: transform .45s cubic-bezier(.2, 1.6, .4, 1), opacity .2s; }
 .stamp small { display: block; font: 700 .58rem/1 var(--font-mono); letter-spacing: .14em; margin-top: 5px; opacity: .75; }
 .stamp.on { transform: rotate(-7deg) scale(1); opacity: 1; }
 .steps { list-style: none; display: grid; gap: 0; }
@@ -355,17 +355,17 @@ td .need { display: block; color: var(--ink-2); font-size: .8rem; margin-top: 2p
 .promise span { color: var(--ink-2); font-size: .92rem; }
 
 /* 발표 화면 */
-.present { position: fixed; inset: 0; z-index: 100; background: #050b2e; color: #eef3fd; display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px)); overflow: auto; }
+.present { position: fixed; inset: 0; z-index: 100; background: #2b1d14; color: #faf5ec; display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px)); overflow: auto; }
 .present .inner { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; max-width: 1200px; width: 100%; }
 .present .qr-card { width: clamp(220px, 30vw, 380px); border: 0; }
 .present h2 { font: 900 clamp(2.2rem, 5vw, 4rem)/1.05 var(--font-display); letter-spacing: -.03em; }
-.present .big-url { font: 500 clamp(1.4rem, 3.2vw, 2.6rem)/1.2 var(--font-mono); color: #c6f654; margin-top: 18px; word-break: break-all; }
+.present .big-url { font: 500 clamp(1.4rem, 3.2vw, 2.6rem)/1.2 var(--font-mono); color: #ffd27a; margin-top: 18px; word-break: break-all; }
 .present .lines { display: grid; gap: 12px; margin-top: 28px; }
-.present .lines p { font: 700 clamp(1.1rem, 1.8vw, 1.5rem)/1.3 var(--font-body); color: #a9b8e3; }
+.present .lines p { font: 700 clamp(1.1rem, 1.8vw, 1.5rem)/1.3 var(--font-body); color: #d9c5ab; }
 .present .lines p b { color: #fff; }
-.present .cmd { background: #0e1a4f; }
+.present .cmd { background: #44301f; }
 .present .cmd code, .present .cmd .pr { font-size: clamp(1.05rem, 1.7vw, 1.55rem); }
-.present .close { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: 16px; border: 1px solid rgba(238, 243, 253, .4); background: transparent; color: #eef3fd; border-radius: 12px; padding: 8px 14px; font-weight: 700; }
+.present .close { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: 16px; border: 1px solid rgba(250, 245, 236, .4); background: transparent; color: #faf5ec; border-radius: 12px; padding: 8px 14px; font-weight: 700; }
 
 /* 바닥글 */
 footer { margin-top: clamp(56px, 8vw, 96px); background: var(--navy); color: var(--on-navy-2); padding-block: 34px 46px; font-size: .9rem; }
@@ -376,7 +376,7 @@ footer details summary { cursor: pointer; font-weight: 700; color: var(--on-navy
 footer details .log { display: grid; gap: 10px; margin-top: 10px; max-width: 76ch; }
 footer details .log b { color: var(--on-navy); }
 footer code { color: var(--on-navy); }
-.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: var(--navy); color: #eef3fd; border: 1px solid rgba(198, 246, 84, .6); padding: 11px 18px; border-radius: 14px; font-size: .9rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 120; max-width: calc(100% - 32px); }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: var(--navy); color: #faf5ec; border: 1px solid rgba(255, 210, 122, .6); padding: 11px 18px; border-radius: 14px; font-size: .9rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 120; max-width: calc(100% - 32px); }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
 @media (max-width: 920px) {
@@ -410,12 +410,14 @@ footer code { color: var(--on-navy); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+/* 디자인 시안 A: 따뜻한 종이 */
+body { background-image: none; }
 </style>
 
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="AI 스킬팩 처음으로">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#0b2bb8"/><text x="16" y="21.5" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="900" fill="#c6f654">AI</text></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#a8401a"/><text x="16" y="21.5" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="14" font-weight="900" fill="#ffd27a">AI</text></svg>
       <b>AI 스킬팩</b>
       <span class="chip">v{{VERSION}}</span>
     </a>
@@ -457,7 +459,7 @@ footer code { color: var(--on-navy); }
       </div>
       <div class="quick" aria-labelledby="quick-title">
         <div class="quick-head">
-          <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="1" y="1" width="52" height="52" rx="16" fill="#0b2bb8"/><path d="M17 24a10.5 10.5 0 0 1 18.6-5.6" fill="none" stroke="#c6f654" stroke-width="4" stroke-linecap="round"/><path d="M37.5 11.5V19H30" fill="none" stroke="#c6f654" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 30a10.5 10.5 0 0 1-18.6 5.6" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M16.5 42.5V35H24" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="1" y="1" width="52" height="52" rx="16" fill="#a8401a"/><path d="M17 24a10.5 10.5 0 0 1 18.6-5.6" fill="none" stroke="#ffd27a" stroke-width="4" stroke-linecap="round"/><path d="M37.5 11.5V19H30" fill="none" stroke="#ffd27a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 30a10.5 10.5 0 0 1-18.6 5.6" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="M16.5 42.5V35H24" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div>
             <h2 id="quick-title">내 조합에 맞는 설치 문장</h2>
             <p>쓰는 AI와 컴퓨터를 고르면 아래 문장과 이 페이지의 모든 안내가 그 조합으로 바뀝니다.</p>
@@ -602,7 +604,7 @@ curl -fsSL https://ai-skillpack.vercel.app/claude.sh | sh</code><button class="c
               </ul>
               <div class="prompt-chips">
                 <button class="say" type="button" data-copy="AI 스킬팩 점검해줘">"AI 스킬팩 점검해줘"</button>
-                <button class="say" type="button" data-copy="4학년 분수 덧셈 학습지를 수준별로 3장 만들어줘">"4학년 분수 덧셈 학습지를 수준별로 3장 만들어줘"</button>
+                <button class="say" type="button" data-copy="고등학교 정보 '이진 탐색' 학습지를 수준별로 3장 만들어줘">"고등학교 정보 '이진 탐색' 학습지를 수준별로 3장 만들어줘"</button>
                 <button class="say" type="button" data-copy="받은 공문 정리하고 할 일 뽑아줘">"받은 공문 정리하고 할 일 뽑아줘"</button>
               </div>
             </div>
@@ -751,7 +753,7 @@ curl -fsSL https://ai-skillpack.vercel.app/claude.sh | sh</code><button class="c
               </ul>
               <div class="prompt-chips">
                 <button class="say" type="button" data-copy="AI 스킬팩 점검해줘">"AI 스킬팩 점검해줘"</button>
-                <button class="say" type="button" data-copy="4학년 분수 덧셈 학습지를 수준별로 3장 만들어줘">"4학년 분수 덧셈 학습지를 수준별로 3장 만들어줘"</button>
+                <button class="say" type="button" data-copy="고등학교 정보 '이진 탐색' 학습지를 수준별로 3장 만들어줘">"고등학교 정보 '이진 탐색' 학습지를 수준별로 3장 만들어줘"</button>
                 <button class="say" type="button" data-copy="받은 공문 정리하고 할 일 뽑아줘">"받은 공문 정리하고 할 일 뽑아줘"</button>
               </div>
             </div>

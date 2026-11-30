@@ -1,7 +1,7 @@
 {
   "name": "AI 스킬팩",
   "version": "0.9.0",
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "site": "https://ai-skillpack.vercel.app",
   "repo": "jnsssoll/ai-skillpack",
   "plugins": [
@@ -14,28 +14,28 @@
   "skills": 22,
   "files": {
     "aiskill-pack.zip": {
-      "bytes": 473704,
-      "sha256": "c70d7c08cc9b6734703113eb2e9829cb269f30d62c070f39a2ed13f108ef8e6a"
+      "bytes": 473930,
+      "sha256": "b5315a4f7324ce8fe10f6f89c37e409ed7d106bef6549054ffe5d5852ffcaed4"
     },
     "app/aiskill-builder.zip": {
       "bytes": 28251,
-      "sha256": "c2f41cfbdb533a3bd6b22c3691e660aa24d056293e72996c646afd578b76c47e"
+      "sha256": "e019c29af665749f03e5e3f56f26e0a8c4373403e0b57bd99cab5975dc4b59a9"
     },
     "app/aiskill-class.zip": {
-      "bytes": 123640,
-      "sha256": "1efe6c90c12bc6477a6d56c00dc29257929ddc5e47c787821e36e9645b8df262"
+      "bytes": 123723,
+      "sha256": "b0bf750f4f15f0d7777c511ba9d5bb300bcee80c1ece321145a29ef427faada2"
     },
     "app/aiskill-connect.zip": {
       "bytes": 7557,
-      "sha256": "7fc2cce3876be54cf51c9b97f20e2b7fe77a3aa8b5508f5c01711ab62e951df6"
+      "sha256": "e8e848fc821703e1b2e1dbddab43d37494b2c7c97612b3a22ebe560e1dfb4fcd"
     },
     "app/aiskill-school.zip": {
       "bytes": 41699,
-      "sha256": "391623f58d7fa34e113c00cca2a96c0b4e28dc4eced2cb1a755abc91d19c3bf8"
+      "sha256": "5bccaf97e137df0a5e02d0d400bdc6f959108f9f143d3804de00b019c0dea009"
     },
     "app/aiskill-start.zip": {
       "bytes": 16305,
-      "sha256": "d721cafe689973ba1056a67bb633138df4336bf54f3f16fb416b1835b48b80e1"
+      "sha256": "76832542e323752c278d55d2ffbdf5d94585a46ad2869f8eda151b95d1a4d52b"
     },
     "app/skills/checkup.zip": {
       "bytes": 2700,
@@ -143,7 +143,7 @@
     },
     "favicon.svg": {
       "bytes": 256,
-      "sha256": "dbd8eea38e2d09ce85ebb6fdee9de89859a70896c95378c864bcb9634c564b1b"
+      "sha256": "8aabe7cce487e6c37b69e98836e14b7a4feee2ae5b567768e650f5579c5df8ad"
     },
     "install.ps1": {
       "bytes": 55859,
@@ -163,19 +163,19 @@
     },
     "live-html/icon-32.png": {
       "bytes": 176,
-      "sha256": "dac66a7bc4c85cbc9d5a28d1d1cbc009b136047a70d1d550399257032e2376b5"
+      "sha256": "94c104306bbd0d6f38d9b49eb91567e0a864d7cd79d6562976bc0d3f62153522"
     },
     "live-html/icon-64.png": {
       "bytes": 253,
-      "sha256": "0910bd9bfc2945d53b333b0fb5486d0dafbd6362721795271bdd9ea6be6448f3"
+      "sha256": "dd3550b08b5be9e83b325458304394b3195cd0a25b4739b3a5a2b2daad3537ef"
     },
     "live-html/icon-80.png": {
-      "bytes": 296,
-      "sha256": "1e79b45b67645280647c3b3eee9dba457928b60c2be252986fb7b0f192e96e44"
+      "bytes": 295,
+      "sha256": "93e2474fb144127bbef8a8654ced38b90015c760b8ccb7ca4674edda967d70ff"
     },
     "live-html/index.html": {
-      "bytes": 16577,
-      "sha256": "73bdb068994404683d8f619e9930f6bd5de74862873282ffadfa6c1bd0a2284c"
+      "bytes": 16795,
+      "sha256": "de06b635777ca87e3c49f9b39c26234ba0034613e57a84544920ab80275a0111"
     },
     "live-html/manifest.xml": {
       "bytes": 1082,

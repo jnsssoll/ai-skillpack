@@ -6,12 +6,13 @@
 <title>살아있는 PPT — Live HTML 추가 기능</title>
 <meta name="description" content="PowerPoint 슬라이드 안에서 HTML이 실행되는 '살아있는 PPT'를 여는 방법. 한 줄로 등록하기, 어느 PowerPoint에서 되는지, 안 될 때 보이는 화면과 할 일, 지우기.">
 <link rel="icon" href="/live-html/icon-32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
-  :root{--bg:#FBFAF6;--ink:#132C3D;--teal:#18766B;--gray:#586875;--line:#E4DFD3;--card:#fff;--soft:#E3F0EC;--coral:#D9734E}
-  @media (prefers-color-scheme:dark){:root{--bg:#10202B;--ink:#EEF3F1;--teal:#6FD1C2;--gray:#A6B6BF;--line:#2A3D4A;--card:#172B38;--soft:#1C3A3A;--coral:#F09A78}}
+  :root{--bg:#faf5ec;--ink:#2b1d14;--teal:#a8401a;--gray:#6b5646;--line:#e5d5bd;--card:#fff;--soft:#fff0d1;--coral:#2f7d72}
+  @media (prefers-color-scheme:dark){:root{--bg:#1a120c;--ink:#faf5ec;--teal:#f0a47c;--gray:#d9c5ab;--line:#4d3a2a;--card:#2e2218;--soft:#1C3A3A;--coral:#F09A78}}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;
-    font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+    font-family:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
   main{max-width:760px;margin:0 auto;padding:48px 20px 72px}
   .kicker{color:var(--teal);font-weight:700;font-size:14px;letter-spacing:.04em}
   h1{font-size:clamp(30px,6vw,44px);line-height:1.2;letter-spacing:-.02em;margin:8px 0 12px;text-wrap:balance}
@@ -40,6 +41,7 @@
   a{color:var(--teal)} .muted{color:var(--gray);font-size:14px}
   .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (max-width:520px){main{padding:32px 16px 56px} h2{margin-top:36px} .card{padding:16px} .cmd{flex-direction:column}}
+h1, h2 { font-family: "Gowun Batang", "Malgun Gothic", serif; }
 </style>
 </head>
 <body>

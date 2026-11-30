@@ -30,7 +30,7 @@
       "설정 시작해줘",
       "AI 스킬팩 점검해줘"
     ],
-    "brandColor": "#0B2BB8"
+    "brandColor": "#A8401A"
   },
   "hooks": "./hooks/hooks.json",
   "extensions": {

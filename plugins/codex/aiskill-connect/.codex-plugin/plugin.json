@@ -30,7 +30,7 @@
     "defaultPrompt": [
       "패들렛 연결해줘"
     ],
-    "brandColor": "#0B2BB8"
+    "brandColor": "#A8401A"
   },
   "mcpServers": "./.mcp.json"
 }

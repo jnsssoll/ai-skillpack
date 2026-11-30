@@ -18,7 +18,7 @@ DIST = ROOT / "dist"
 MARKETPLACE = "aiskill"
 ORDER = ["aiskill-start", "aiskill-class", "aiskill-school", "aiskill-builder", "aiskill-connect"]
 OWNER = {"name": "AI 스킬팩", "url": "https://ai-skillpack.vercel.app"}
-BRAND = "#0B2BB8"
+BRAND = "#A8401A"
 IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store", "test_*.py")
 
 
