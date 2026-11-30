@@ -19,23 +19,23 @@
     },
     "app/aiskill-builder.zip": {
       "bytes": 28251,
-      "sha256": "e019c29af665749f03e5e3f56f26e0a8c4373403e0b57bd99cab5975dc4b59a9"
+      "sha256": "29cc43d1a049f14ab1bc0233f33d94a95decf02125979e0609a557433cfa71bc"
     },
     "app/aiskill-class.zip": {
       "bytes": 123723,
-      "sha256": "b0bf750f4f15f0d7777c511ba9d5bb300bcee80c1ece321145a29ef427faada2"
+      "sha256": "62978438cc6abadcf4e8e60a8977a927a9b49350596014fd5de499b8712f8439"
     },
     "app/aiskill-connect.zip": {
       "bytes": 7557,
-      "sha256": "e8e848fc821703e1b2e1dbddab43d37494b2c7c97612b3a22ebe560e1dfb4fcd"
+      "sha256": "6c68c01c49490a88aac23cbe4e3e7c853caff6ff4a68579e07258cfa61286b43"
     },
     "app/aiskill-school.zip": {
       "bytes": 41699,
-      "sha256": "5bccaf97e137df0a5e02d0d400bdc6f959108f9f143d3804de00b019c0dea009"
+      "sha256": "bb61d900c9b9535d04cb185cf89db6f6696ceb7403581398f0d99887c2ca4f26"
     },
     "app/aiskill-start.zip": {
       "bytes": 16305,
-      "sha256": "76832542e323752c278d55d2ffbdf5d94585a46ad2869f8eda151b95d1a4d52b"
+      "sha256": "848858014d62df1bc933a0015827bda26e11246f2b50969bc5b0b273234c5b55"
     },
     "app/skills/checkup.zip": {
       "bytes": 2700,
